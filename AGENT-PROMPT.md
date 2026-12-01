@@ -446,3 +446,17 @@ La veille porte UNIQUEMENT sur des opérations spéciales qui jouent avec les co
 ## 20. IMAGES COPIÉES CHEZ NOUS (1er décembre 2026)
 
 Après `node merge.js editions/edition-AAAA-MM.json`, lance `node merge.js --images` : il télécharge chaque image d'article (`imageSrc`), la réduit, la copie dans `img/` et fait pointer la fiche vers cette copie (GitHub Pages). Les images ne cassent plus si le site source les retire. Commite ensuite `img/` avec `ops-data.enc.js`. Si une image échoue, le lien d'origine reste : signale-le dans le compte rendu.
+
+
+## 21. DEUXIÈME PASSE : RECHERCHE PAR MOTS-CLÉS DANS LE MONDE ENTIER (1er décembre 2026, demande de Nicolas)
+
+Pas de plafond de volume : la crainte de l'équipe est de manquer une très bonne opération. En plus de la lecture des sources prioritaires, fais TOUJOURS une seconde passe par mots-clés, après la première, pour trouver ce que les sources n'ont pas remonté.
+
+1. **Requêtes à lancer** (adapte les marques et les programmes, varie les formulations) : « brand integration TV series », « branded content TV show », « sponsored storyline », « brand takeover episode », « product placement reimagined », « advertiser-funded format », « custom episode for brand », « brand x [nom de programme] », « TV ad sales special operation », « branded entertainment broadcaster », « partenariat marque programme », « intégration de marque dans une série », « opération spéciale régie ».
+2. **Dans les langues locales**, pour chaque grand marché : allemand (« Markenintegration Sendung », « Sonderwerbeform »), néerlandais (« merkintegratie programma », « brand content tv »), italien (« branded content programma TV », « operazione speciale »), espagnol (« contenido de marca programa TV », « acción especial »), suédois/norvégien/danois (« varumärkesintegration », « branded content TV »), portugais, polonais, japonais et coréen quand c'est utile (« タイアップ 番組 », « 브랜디드 콘텐츠 프로그램 »).
+3. **Par format de programme** : fiction, jeux, téléréalité, cuisine/pâtisserie, info-divertissement, sport, talk, jeunesse. Pour chaque format, cherche « marque + format + intégration ».
+4. **Par événement** : festivals publicitaires et prix de l'année (Cannes Lions, Effie, Epica, Eurobest, Clio, D&AD, prix egta, TV Awards…) : parcours les catégories Branded Entertainment, Media, Partnerships et Integrated.
+5. **Regarde ce qui dépasse le cadre des régies** : chaînes, plateformes de streaming et FAST/CTV, régies audio/radio, réseaux sociaux (la tendance est transposable pour TF1 PUB).
+6. **Filtre** : tout ce qui remonte passe par la RÈGLE N°1 (la marque joue avec les codes d'un programme) et par les critères d'une bonne OPS. Un cas pertinent mais mal documenté est publié en confiance « Faible » avec `doubt` (section 17), ou va au Radar avec le lien et ce qui manque.
+7. **Radar** : relis les pistes du Radar du mois précédent. Si une deuxième source ou un nouvel article permet maintenant de les confirmer, publie-les (sans doublon : même `id`, jamais de suppression).
+8. **Compte rendu** : indique les requêtes qui ont donné de bons résultats et celles qui n'ont rien donné, pour affiner la prochaine passe.
