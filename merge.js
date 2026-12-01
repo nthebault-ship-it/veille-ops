@@ -131,10 +131,13 @@ if (process.argv[2] === '--images') {
 if (process.argv[2] === '--images') return;
 // ---- audit des images : liste les opérations sans image ou avec une image trop petite / mal cadrée ----
 if (process.argv[2] === '--audit-images') {
+  // par défaut : seulement les OPS de la dernière édition (les anciennes ne sont pas retraitées) ; --all pour tout contrôler
   const {spawnSync} = require('child_process'), path = require('path');
   const BASE = 'https://nthebault-ship-it.github.io/veille-ops/img/';
-  let bad = 0;
+  const ALL = process.argv.includes('--all'), last = D.ops.map(o => o.edition || '').sort().pop();
+  let bad = 0, small = 0;
   for (const o of D.ops) {
+    if (!ALL && o.edition !== last) continue;
     const u = o.imageSrc || '';
     if (!u) { console.log(`SANS IMAGE : ${o.id}`); bad++; continue; }
     if (u.startsWith(BASE)) {
@@ -143,9 +146,11 @@ if (process.argv[2] === '--audit-images') {
       const py = spawnSync('python3', ['-c', "import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]); print(im.width, im.height)", f]);
       const [w, h] = String(py.stdout || '').trim().split(' ').map(Number);
       if (w && (w < 800 || h < 400 || w / h < 1.2)) { console.log(`IMAGE FAIBLE (${w}x${h}) : ${o.id}`); bad++; }
+      else if (w && w < 1600) { console.log(`IMAGE PETITE (${w}x${h}, sous 1600 px de large, nette sur écran mais floue en PPT) : ${o.id}`); small++; }
     }
   }
-  console.log(bad ? `${bad} image(s) à remplacer.` : 'OK : toutes les images sont présentes et assez grandes.');
+  console.log(bad ? `${bad} image(s) faible(s) ou manquante(s) à remplacer.` : 'OK : toutes les images sont présentes et utilisables.');
+  if (small) console.log(`${small} image(s) petite(s) : cherche une version plus grande (2 ou 3 essais maximum chacune), sinon garde-la et signale-la dans le compte rendu.`);
   process.exit(0);
 }
    // la copie des images tourne seule (le reste du script n'est pas exécuté)
