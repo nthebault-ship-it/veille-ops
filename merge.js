@@ -99,7 +99,7 @@ if (process.argv[2] === '--import') {
 if (process.argv[2] === '--images') {
   const crypto = require('crypto'), path = require('path'), {spawnSync} = require('child_process');
   const BASE = 'https://nthebault-ship-it.github.io/veille-ops/img/';
-  const PY = "import sys,io\nfrom PIL import Image\nim=Image.open(io.BytesIO(sys.stdin.buffer.read()))\nim=im.convert('RGB')\nif im.width>1280: im=im.resize((1280,round(im.height*1280/im.width)))\nb=io.BytesIO(); im.save(b,'JPEG',quality=82,optimize=True); sys.stdout.buffer.write(b.getvalue())";
+  const PY = "import sys,io\nfrom PIL import Image\nim=Image.open(io.BytesIO(sys.stdin.buffer.read()))\nim=im.convert('RGB')\nfrom PIL import ImageChops\nfor c in ((0,0,0),(255,255,255)):\n    d=ImageChops.difference(im,Image.new('RGB',im.size,c)).convert('L').point(lambda p:255 if p>18 else 0); bb=d.getbbox()\n    if bb and (bb[2]-bb[0])*(bb[3]-bb[1])<0.85*im.width*im.height and (bb[2]-bb[0])>200 and (bb[3]-bb[1])>120: im=im.crop(bb); break\nif im.width>1280: im=im.resize((1280,round(im.height*1280/im.width)))\nb=io.BytesIO(); im.save(b,'JPEG',quality=82,optimize=True); sys.stdout.buffer.write(b.getvalue())";
   const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
   fs.mkdirSync('img', {recursive: true});
   (async () => {
@@ -128,7 +128,27 @@ if (process.argv[2] === '--images') {
     process.exit(0);
   })();
 }
-if (process.argv[2] === '--images') return;   // la copie des images tourne seule (le reste du script n'est pas exécuté)
+if (process.argv[2] === '--images') return;
+// ---- audit des images : liste les opérations sans image ou avec une image trop petite / mal cadrée ----
+if (process.argv[2] === '--audit-images') {
+  const {spawnSync} = require('child_process'), path = require('path');
+  const BASE = 'https://nthebault-ship-it.github.io/veille-ops/img/';
+  let bad = 0;
+  for (const o of D.ops) {
+    const u = o.imageSrc || '';
+    if (!u) { console.log(`SANS IMAGE : ${o.id}`); bad++; continue; }
+    if (u.startsWith(BASE)) {
+      const f = path.join('img', u.slice(BASE.length));
+      if (!fs.existsSync(f)) { console.log(`FICHIER MANQUANT : ${o.id} (${f})`); bad++; continue; }
+      const py = spawnSync('python3', ['-c', "import sys\nfrom PIL import Image\nim=Image.open(sys.argv[1]); print(im.width, im.height)", f]);
+      const [w, h] = String(py.stdout || '').trim().split(' ').map(Number);
+      if (w && (w < 800 || h < 400 || w / h < 1.2)) { console.log(`IMAGE FAIBLE (${w}x${h}) : ${o.id}`); bad++; }
+    }
+  }
+  console.log(bad ? `${bad} image(s) à remplacer.` : 'OK : toutes les images sont présentes et assez grandes.');
+  process.exit(0);
+}
+   // la copie des images tourne seule (le reste du script n'est pas exécuté)
 if (process.argv[2] === '--check') {
   checkAll(D);
   if (errors.length) { console.error('ERREURS :\n- ' + errors.join('\n- ')); process.exit(1); }
