@@ -5,6 +5,7 @@
             VEILLE_PASS='…' node merge.js --check                 (valide seulement les données)
             VEILLE_PASS='…' node merge.js --export donnees.plain.json   (copie lisible, à ne jamais committer)
             VEILLE_PASS='…' node merge.js --import donnees.plain.json   (remplace les données après validation)
+            VEILLE_PASS='…' node merge.js --images                (copie les images des articles dans img/ : elles ne casseront plus)
    Format du fichier d'édition : voir example-edition.json */
 const fs = require('fs');
 const {encrypt, decrypt, toFile, fromFile} = require('./crypt.js');
@@ -92,6 +93,42 @@ if (process.argv[2] === '--import') {
   if (N.ops.length < D.ops.length && !process.argv.includes('--force')) { console.error(`Sécurité : ${D.ops.length - N.ops.length} opération(s) disparaîtrai(en)t. Ajoute --force si c'est voulu.`); process.exit(1); }
   save(N); console.log(`OK : données remplacées (${N.ops.length} opérations).`); process.exit(0);
 }
+// ---- copie des images des articles dans img/ (le « copier-coller ») ----
+// Chaque imageSrc externe est téléchargée, réduite (1280 px de large, JPEG) si Python + Pillow sont là,
+// enregistrée dans img/ sous un nom neutre, et imageSrc pointe ensuite vers la copie (GitHub Pages).
+if (process.argv[2] === '--images') {
+  const crypto = require('crypto'), path = require('path'), {spawnSync} = require('child_process');
+  const BASE = 'https://nthebault-ship-it.github.io/veille-ops/img/';
+  const PY = "import sys,io\nfrom PIL import Image\nim=Image.open(io.BytesIO(sys.stdin.buffer.read()))\nim=im.convert('RGB')\nif im.width>1280: im=im.resize((1280,round(im.height*1280/im.width)))\nb=io.BytesIO(); im.save(b,'JPEG',quality=82,optimize=True); sys.stdout.buffer.write(b.getvalue())";
+  const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
+  fs.mkdirSync('img', {recursive: true});
+  (async () => {
+    let done = 0, kept = 0; const fails = [];
+    for (const o of D.ops) {
+      const u = o.imageSrc || '';
+      if (!url(u) || u.startsWith(BASE)) { if (u.startsWith(BASE)) kept++; continue; }
+      try {
+        const r = await fetch(u, {headers: {'User-Agent': UA, 'Accept': 'image/*,*/*'}, redirect: 'follow'});
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        let buf = Buffer.from(await r.arrayBuffer());
+        if (buf.length < 2000 || buf.length > 15e6) throw new Error('taille ' + buf.length);
+        const head = buf.subarray(0, 12).toString('hex');
+        const isImg = /^ffd8ff|^89504e47|^52494646|^47494638/.test(head);
+        if (!isImg) throw new Error('pas une image');
+        let ext = head.startsWith('89504e47') ? '.png' : head.startsWith('52494646') ? '.webp' : head.startsWith('47494638') ? '.gif' : '.jpg';
+        const py = spawnSync('python3', ['-c', PY], {input: buf, maxBuffer: 50e6});
+        if (py.status === 0 && py.stdout && py.stdout.length > 1000) { buf = py.stdout; ext = '.jpg'; }
+        const name = crypto.createHash('sha1').update(o.id + '|' + u).digest('hex').slice(0, 16) + ext;
+        fs.writeFileSync(path.join('img', name), buf);
+        o.imageOrig = u; o.imageSrc = BASE + name; done++;
+      } catch (e) { fails.push(`${o.id} (${e.message})`); }
+    }
+    save(D);
+    console.log(`OK : ${done} image(s) copiée(s) dans img/, ${kept} déjà copiée(s).` + (fails.length ? `\nÉchecs (l'image d'origine reste en lien) : ${fails.join(', ')}` : ''));
+    process.exit(0);
+  })();
+}
+if (process.argv[2] === '--images') return;   // la copie des images tourne seule (le reste du script n'est pas exécuté)
 if (process.argv[2] === '--check') {
   checkAll(D);
   if (errors.length) { console.error('ERREURS :\n- ' + errors.join('\n- ')); process.exit(1); }

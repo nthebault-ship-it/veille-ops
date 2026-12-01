@@ -441,3 +441,8 @@ La veille porte UNIQUEMENT sur des opérations spéciales qui jouent avec les co
 - Mets-y tout ce que tu as sérieusement regardé et écarté, en particulier les campagnes avec des talents ou des célébrités : l'équipe veut voir ton tri. Une édition peut ne contenir que du radar si aucune opé n'est publiable.
 
 **Images** : le site affiche automatiquement `imageSrc`. Ce doit être une vraie image de l'opération (capture du programme, visuel de campagne avec la marque, photo du dispositif), pas un logo seul de régie ou de marque, ni une photo générique du siège ou d'une personne sans lien. Prends l'og:image de la source si elle convient, sinon la première grande image de l'article ; laisse vide si rien ne convient.
+
+
+## 20. IMAGES COPIÉES CHEZ NOUS (1er décembre 2026)
+
+Après `node merge.js editions/edition-AAAA-MM.json`, lance `node merge.js --images` : il télécharge chaque image d'article (`imageSrc`), la réduit, la copie dans `img/` et fait pointer la fiche vers cette copie (GitHub Pages). Les images ne cassent plus si le site source les retire. Commite ensuite `img/` avec `ops-data.enc.js`. Si une image échoue, le lien d'origine reste : signale-le dans le compte rendu.
