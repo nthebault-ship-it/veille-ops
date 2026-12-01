@@ -165,7 +165,7 @@ if (!file) { console.error('Usage : node merge.js edition-AAAA-MM.json'); proces
 const E = JSON.parse(fs.readFileSync(file, 'utf8'));
 const before = D.ops.length, keys = D.chapters.map(c => c.key);
 if (!E.edition || !isDate(E.edition.date) || !E.edition.title || !E.edition.note) err('edition: {date, title, note} exigés');
-if (D.editions.some(e => e.date === (E.edition || {}).date)) err('une édition existe déjà à cette date');
+const sameEd = D.editions.some(e => e.date === (E.edition || {}).date); // même date : les nouvelles OPS rejoignent l'édition existante du mois (pas de doublon d'édition)
 const hasRadar = Array.isArray(E.radar) && E.radar.length;
 if (!Array.isArray(E.ops) || (!E.ops.length && !hasRadar)) err('ops: au moins une opération (ou au moins une entrée "radar")');
 const RADAR_T = ['ecartee', 'piste', 'payant'];
@@ -202,7 +202,7 @@ for (const [k, v] of Object.entries(E.chapters || {})) {
 }
 if (!added.length && !hasRadar) err('aucune nouvelle opération à ajouter (toutes en doublon ?)');
 if (errors.length) { console.error('ERREURS — rien n\'a été modifié :\n- ' + errors.join('\n- ')); process.exit(1); }
-D.editions.unshift(E.edition); D.updated = E.edition.date; D.ops.push(...added);
+if (!sameEd) D.editions.unshift(E.edition); D.updated = E.edition.date; D.ops.push(...added);
 if (hasRadar) D.radar = (Array.isArray(D.radar) ? D.radar : []).concat(E.radar.map(r => ({edition: E.edition.date, type: r.type, title: r.title.trim(), url: r.url, reason: r.reason.trim(), country: r.country || '', regie: r.regie || ''})));
 if ((E.trends || []).length) D.trends = (D.trends || []).concat(E.trends);
 if (D.ops.length < before) { console.error('Sécurité : des opérations auraient disparu. Abandon.'); process.exit(1); }
