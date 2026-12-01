@@ -23,7 +23,7 @@ const slug = s => /^[a-z0-9]+(-[a-z0-9]+)*$/.test(s || '');
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '');
 const url = u => /^https?:\/\/\S+$/i.test(u || '');
 
-let SECTORS = [], OBJECTIVES = [], MECHANICS = [];
+let SECTORS = [], OBJECTIVES = [], MECHANICS = [], TRENDS = [], TARGETS = [];
 function checkOp(o, chapterKeys, where) {
   const w = `${where} ${o.id || '?'}`;
   if (!slug(o.id)) err(`${w}: id invalide (minuscules, chiffres, tirets)`);
@@ -47,10 +47,23 @@ function checkOp(o, chapterKeys, where) {
   if (!['Élevé', 'Moyen'].includes(o.confidence)) err(`${w}: confidence doit être « Élevé » ou « Moyen ». Une opération qu'on n'a pas pu vérifier n'est pas publiée : mets-la dans « Pistes non publiées » du compte rendu.`);
   if (/(à|a) v(é|e)rifier|lecture partielle|(à|a) confirmer|non confirm/i.test([o.oneLine, o.concept, o.pitch].concat(o.facts || []).join(' '))) err(`${w}: fiche incomplète (« à vérifier », « à confirmer », « lecture partielle ») : on ne publie que des opérations comprises et sourcées.`);
   if (!Array.isArray(o.mechanics) || !o.mechanics.length || o.mechanics.length > 3 || o.mechanics.some(x => !MECHANICS.includes(x))) err(`${w}: mechanics = 1 à 3 mécaniques prises dans la liste : ${MECHANICS.join(' / ')}`);
+  if (!TRENDS.includes(o.trend)) err(`${w}: trend = une tendance existante (${TRENDS.join(', ')}) ou une nouvelle tendance déclarée dans "trends" de l'édition`);
+  if (!o.trendWhy || typeof o.trendWhy !== 'string' || o.trendWhy.length < 30) err(`${w}: trendWhy = une phrase qui explique pourquoi l'opération entre évidemment dans cette tendance`);
+  if (!o.tag2 || typeof o.tag2 !== 'string' || o.tag2.trim().split(/\s+/).length > 3 || o.tag2.length > 26) err(`${w}: tag2 = titre en 2 mots (3 au maximum), en capitales, au-dessus de l'image (ex. « SILENT BREAK »)`);
+  if (!o.hook || typeof o.hook !== 'string' || o.hook.length > 90) err(`${w}: hook = sous-titre accrocheur (90 caractères max) qui raconte l'histoire du dispositif`);
+  if (!o.mediaRole || typeof o.mediaRole !== 'string' || o.mediaRole.length < 40) err(`${w}: mediaRole = 1 à 2 phrases sur le rôle du média, du contenu, du talent, de la techno ou de la plateforme dans l'idée`);
+  if (!Array.isArray(o.targetSectors) || !o.targetSectors.length || o.targetSectors.length > 5 || o.targetSectors.some(x => !TARGETS.includes(x))) err(`${w}: targetSectors = 1 à 5 secteurs d'annonceurs TF1 PUB qui pourraient s'en inspirer, pris dans la liste : ${TARGETS.join(' / ')}`);
   if (!o.regie || typeof o.regie !== 'string') err(`${w}: champ "regie" manquant (nom court de la régie ou de la plateforme, ex. « Channel 4 », « M6 Unlimited »)`);
   if (!Array.isArray(o.objectives) || !o.objectives.length || o.objectives.length > 3 || o.objectives.some(x => !OBJECTIVES.includes(x))) err(`${w}: objectives = 1 à 3 objectifs pris dans la liste : ${OBJECTIVES.join(' / ')}`);
   if (!o.country || typeof o.country !== 'string') err(`${w}: champ "country" manquant (pays en français, ou "International" pour une plateforme mondiale)`);
   if (!Array.isArray(o.sectors) || !o.sectors.length || o.sectors.length > 4 || o.sectors.some(x => !SECTORS.includes(x))) err(`${w}: sectors = 1 à 4 secteurs pris dans la liste "sectors" de ops-data.js : ${SECTORS.join(' / ')}`);
+}
+function checkTrend(t, where) {
+  const w = `${where} ${t && t.key || '?'}`;
+  if (!t || !slug(t.key)) { err(`${w}: key invalide`); return; }
+  for (const k of ['name', 'def', 'question']) if (!t[k] || typeof t[k] !== 'string') err(`${w}: champ "${k}" manquant`);
+  if (!Array.isArray(t.insights) || !t.insights.length || t.insights.length > 2 || t.insights.some(i => !i || !i.n || !i.l || !i.src || /compl(é|e)ter/i.test(i.src))) err(`${w}: insights = 1 ou 2 chiffres média/conso {n, l, src} avec leur source réelle`);
+  if (!Array.isArray(t.opportunities) || t.opportunities.length !== 3 || t.opportunities.some(x => !x || !x.t || !x.d)) err(`${w}: opportunities = exactement 3 opportunités créatives TF1 PUB {t, d}`);
 }
 function checkRetain(key, r, ids) {
   if (!r || !r.summary || !Array.isArray(r.points) || r.points.length !== 3) { err(`retain ${key}: summary + 3 points exigés`); return; }
@@ -60,6 +73,7 @@ function checkRetain(key, r, ids) {
   });
 }
 function checkAll(data) {
+  TRENDS = (data.trends || []).map(t => t.key); TARGETS = data.targetSectors || [];
   SECTORS = data.sectors || []; OBJECTIVES = data.objectives || []; MECHANICS = data.mechanics || [];
   const keys = data.chapters.map(c => c.key), seen = new Set();
   data.ops.forEach(o => { if (seen.has(o.id)) err(`id en double : ${o.id}`); seen.add(o.id); checkOp(o, keys, 'op'); });
@@ -92,6 +106,8 @@ if (D.editions.some(e => e.date === (E.edition || {}).date)) err('une édition e
 if (!Array.isArray(E.ops) || !E.ops.length) err('ops: au moins une opération');
 const existingIds = new Set(D.ops.map(o => o.id)), existingTitles = new Set(D.ops.map(o => norm(o.title)));
 const added = [], skipped = [];
+TRENDS = (D.trends || []).map(t => t.key); TARGETS = D.targetSectors || [];
+for (const t of (E.trends || [])) { if (TRENDS.includes(t.key)) { err(`tendance ${t.key} : existe déjà (pour mettre à jour ses opportunités, utilise "trendUpdates")`); continue; } checkTrend(t, 'nouvelle tendance'); t.isNew = true; TRENDS.push(t.key); }
 SECTORS = D.sectors || []; OBJECTIVES = D.objectives || []; MECHANICS = D.mechanics || [];
 for (const o of (E.ops || [])) {
   o.image = '';                    // pas d'image sur les nouveautés : l'équipe les ajoute en mode édition
@@ -100,6 +116,11 @@ for (const o of (E.ops || [])) {
   checkOp(o, keys, 'nouvelle op'); added.push(o); existingIds.add(o.id); existingTitles.add(norm(o.title));
 }
 const all = new Set([...D.ops.map(o => o.id), ...added.map(o => o.id)]);
+for (const [k, v] of Object.entries(E.trendUpdates || {})) {
+  const t = (D.trends || []).find(x => x.key === k); if (!t) { err(`trendUpdates : tendance inconnue ${k}`); continue; }
+  if (!Array.isArray(v.opportunities) || v.opportunities.length !== 3 || v.opportunities.some(x => !x || !x.t || !x.d)) err(`trendUpdates ${k} : opportunities = exactement 3 {t, d}`);
+  else t.opportunities = v.opportunities;
+}
 for (const [k, v] of Object.entries(E.chapters || {})) {
   const c = D.chapters.find(c => c.key === k); if (!c) { err(`chapitre inconnu: ${k}`); continue; }
   if (v.retain) { checkRetain(k, v.retain, all); c.retain = v.retain; }
@@ -108,6 +129,7 @@ for (const [k, v] of Object.entries(E.chapters || {})) {
 if (!added.length) err('aucune nouvelle opération à ajouter (toutes en doublon ?)');
 if (errors.length) { console.error('ERREURS — rien n\'a été modifié :\n- ' + errors.join('\n- ')); process.exit(1); }
 D.editions.unshift(E.edition); D.updated = E.edition.date; D.ops.push(...added);
+if ((E.trends || []).length) D.trends = (D.trends || []).concat(E.trends);
 if (D.ops.length < before) { console.error('Sécurité : des opérations auraient disparu. Abandon.'); process.exit(1); }
 save(D);
 const chk = reload(); if (chk.ops.length !== before + added.length) { console.error('Relecture incohérente'); process.exit(1); }

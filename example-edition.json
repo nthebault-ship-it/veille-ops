@@ -23,8 +23,12 @@
         "QR code et interactivité",
         "Formats publicitaires réinventés"
       ],
+      "trend": "personalization-power",
+      "trendWhy": "Le spot TV devient interactif sur le streaming (QR code, carrousel, localisation) : le spectateur agit.",
       "imageSrc": "https://assets-corporate.channel4.com/…/visuel-de-l-article.png",
       "title": "Exemple × Programme",
+      "tag2": "SPOT INTERACTIF",
+      "hook": "Le même spot, mais cliquable",
       "image": "",
       "categories": [
         "Personalization Power",
@@ -44,6 +48,12 @@
         "Coût média : +3 £ de CPM ; première campagne en ligne en 5 jours ouvrés ; aucun résultat publié"
       ],
       "why": "Format publicitaire spécial sur l'inventaire streaming : la pub existante devient interactive.",
+      "mediaRole": "La plateforme de streaming rend interactif un spot existant grâce à la technologie BrightLine, sans nouveau tournage.",
+      "targetSectors": [
+        "Retail",
+        "Automobile",
+        "Bancassurance"
+      ],
       "forTF1": "(Une phrase : comment TF1 PUB pourrait s'en inspirer pour ses annonceurs.)",
       "adaptations": "(Déclinaisons possibles par écran : TV, TF1+, social…)",
       "sources": [
@@ -148,5 +158,58 @@
         ]
       }
     }
-  }
+  },
+  "trendUpdates": {
+    "personalization-power": {
+      "opportunities": [
+        {
+          "t": "(Titre de l'opportunité)",
+          "d": "(Une phrase : ce que TF1 PUB pourrait proposer à ses annonceurs.)"
+        },
+        {
+          "t": "(…)",
+          "d": "(…)"
+        },
+        {
+          "t": "(…)",
+          "d": "(…)"
+        }
+      ]
+    }
+  },
+  "trends": [
+    {
+      "key": "nouvelle-tendance-si-besoin",
+      "name": "(Nom court, 2 mots, à l'anglaise comme les autres)",
+      "def": "(Définition en 1 à 2 phrases, dans le style du deck)",
+      "insights": [
+        {
+          "n": "62%",
+          "l": "(ce que mesure le chiffre, insight média ou conso)",
+          "src": "(Source réelle : institut, étude, année)"
+        },
+        {
+          "n": "…",
+          "l": "…",
+          "src": "…"
+        }
+      ],
+      "question": "(Comment… ? question de clôture)",
+      "opportunities": [
+        {
+          "t": "…",
+          "d": "…"
+        },
+        {
+          "t": "…",
+          "d": "…"
+        },
+        {
+          "t": "…",
+          "d": "…"
+        }
+      ]
+    }
+  ],
+  "_note_trends": "Ne déclare une nouvelle tendance dans \"trends\" QUE si aucune tendance existante ne convient évidemment. Sinon supprime la clé \"trends\". \"trendUpdates\" réécrit les 3 opportunités TF1 PUB de chaque tendance touchée."
 }

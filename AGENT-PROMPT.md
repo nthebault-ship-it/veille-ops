@@ -365,3 +365,44 @@ Une opération d'une autre régie autour de la météo ou d'un programme d'info 
 
 ### 11. Abréviations
 Dans `oneLine` et `concept`, évite les abréviations avec un point (« oct. », « env. ») : écris les mots en entier.
+
+## RÈGLES V24 — TENDANCES (demande de l'équipe OPS, décembre 2026)
+
+Le deck et l'export sont désormais organisés par **tendances** (et non plus par typologie d'OPS). La typologie (chapitre : Marque × programme, Contenus de marque, Formats & tech, Licences & plateformes) reste indiquée dans la description du dispositif.
+
+### 12. Classer chaque opération dans UNE tendance
+- `trend` : la clé d'une tendance existante de la liste `trends` des données (Advertising Therapy, Hacking Culture, Absurd Era, Streaming Routine, RSE Show, Brand Fandoms, IRL Advertising, Brand Entertainment, Codes culturels, Personalization Power, Shoppable TV, Creator Power, AI Factory…). Lis la définition (`def`) de chaque tendance avant de classer.
+- L'intégration doit être **évidente, sans forcer**. `trendWhy` : une phrase qui explique pourquoi l'opération entre dans cette tendance (elle apparaît dans l'Excel).
+- Si aucune tendance ne convient évidemment, **crée une nouvelle tendance** dans `trends` de l'édition : `key` (slug), `name` (2 mots, à l'anglaise comme les autres), `def` (1 à 2 phrases dans le style du deck), `insights` (1 ou 2 chiffres média ou conso, chacun avec sa source RÉELLE vérifiée : institut, étude, année ; jamais inventée), `question` (« Comment… ? »), `opportunities` (3 opportunités créatives pour TF1 PUB {t, d}).
+- Pour chaque tendance qui reçoit de nouvelles opérations, réécris ses 3 `opportunities` dans `trendUpdates` en tenant compte de TOUTES ses opérations (anciennes et nouvelles) : ce sont les opportunités créatives pour TF1 PUB qui clôturent la tendance dans le deck. Jamais de JT ni de LCI.
+
+### 13. Titre et accroche de chaque opération
+- `tag2` : un titre en 2 mots (3 au maximum), en capitales, affiché au-dessus de l'image, dans le style du deck (« SILENT BREAK », « CULTURE BREAK », « NIGHT WATCHING »).
+- `hook` : un sous-titre accrocheur (90 caractères max) qui raconte l'histoire du dispositif (« Le silence, l'arme de différenciation », « Vous prendrez bien un peu de culture ? »).
+
+### 14. Les 7 questions du prompt d'origine (colonnes de l'Excel)
+Chaque fiche doit répondre aux 7 questions de la veille d'origine. La plupart ont déjà leur champ :
+1. L'idée, le concept, la big idea → `concept` (et `oneLine`)
+2. La mécanique concrète → `steps`
+3. Ce qui la différencie d'une campagne classique → `why`
+4. Le rôle du média, du contenu, du talent, de la techno ou de la plateforme dans l'idée → **`mediaRole`** (1 à 2 phrases, obligatoire)
+5. Pourquoi c'est intéressant ou innovant → `insights`
+6. Les secteurs d'annonceurs TF1 PUB qui pourraient s'en inspirer → **`targetSectors`** (1 à 5, pris dans la liste `targetSectors` : Hygiène, Beauté, Mode, Bancassurance, Tourisme, Restauration, Retail, Grande distribution, FMCG, Culture & entertainment, Automobile, Télécoms & tech, Énergie & services)
+7. Comment TF1 PUB pourrait se l'approprier → `forTF1` et les 3 `concepts`
+Scoring : `scores` = Originalité, Innovation, Potentiel TF1 PUB, Facilité, Potentiel commercial.
+
+### 15. Ce qu'est une OPS (définition de l'équipe)
+Une OPS est conçue spécifiquement pour une marque, sort des formats standards et capitalise sur l'écosystème d'un groupe média. Question clé : « Y a-t-il quelque chose de spécialement imaginé, créé, intégré ou détourné pour cette marque, au-delà de l'achat et de la diffusion classique d'un espace ? ». Ne te limite pas aux mots « brand content » ou « opération spéciale » : repère aussi partenariats, intégrations, activations, expériences de marque, formats spéciaux, contenus sponsorisés, campagnes événementielles, puis vérifie les critères. Écarte une campagne dont l'intérêt repose seulement sur la créativité du film, de l'affiche ou du message. Le but : repérer de nouveaux usages en OPS qui nourrissent la créativité de TF1 PUB, pas une veille générale de la créativité publicitaire. (La règle de pertinence V23 reste prioritaire : une opération dont on ne peut pas encore trancher va dans « Pistes non publiées ».)
+
+### 16. Sources élargies (liste non limitative, toujours privilégier la source originale)
+- Marchés : priorité 1 France, Belgique, Royaume-Uni, Allemagne, Pays-Bas, Italie, Espagne, pays nordiques, Suisse ; priorité 2 reste de l'Europe, États-Unis, Canada, Amérique latine ; priorité 3 Asie-Pacifique, Moyen-Orient, Afrique. Cherche dans les langues locales, restitue en français. Ne te limite pas aux marchés anglophones.
+- États-Unis : NBCUniversal / Comcast Advertising (Peacock, NBC), Disney Advertising (Hulu, ABC, ESPN), Paramount Advertising (CBS, MTV, Pluto TV), Warner Bros. Discovery (Max, HBO), Fox Advertising / Tubi, Amazon Ads (Prime Video), YouTube, Netflix Ads, Roku, Samsung Ads, VIZIO Ads, iHeartMedia, Spotify Ads, Twitch Ads, Roblox Ads, TikTok for Business, Meta, Instagram, Snap, Pinterest.
+- Royaume-Uni : Channel 4 (4Sales), ITV Commercial, Sky Media UK, Virgin Media, Bauer Media UK.
+- France : France Télévisions Publicité, M6 Publicité / M6 Unlimited, CANAL+ Brand Solutions (jamais TF1 PUB, c'est nous).
+- Allemagne, Autriche, Suisse : Ad Alliance / RTL Group, Seven.One Media / ProSiebenSat.1, Goldbach, Sky Media Germany, ARD MEDIA, ZDF Werbefernsehen, Admeira.
+- Benelux : DPG Media, Ads & Data, Ster, Talpa Media Solutions, Ad Alliance Netherlands, IP Luxembourg, RMB.
+- Europe du Sud : Atresmedia Publicidad, MFE Advertising (Publiespaña, Publitalia), Sky Media Italy, NOS Publicidade.
+- Pays nordiques : Sanoma, MTV Oy, TV2 Norway, TV4, Viaplay Group (Danemark, Norvège, Suède).
+- Asie-Pacifique : CJ ENM, Dentsu / Fuji TV, TBS, Nine Entertainment, Seven West Media. Amérique latine : Globo, TelevisaUnivision. Canada : CBC / Radio-Canada, Bell Media, Corus Entertainment.
+- Studios créatifs, AdTech et gaming (seulement les nouveautés qui débouchent sur un format inspirant une OPS, jamais les actus corporate ni les levées de fonds) : Teads Studio, Innovid, Gameloft for Brands, Sublime / Azerion, Celtra, Flashtalking / Mediaocean, Olyzon, Seedtag, Gadsme, PadSquad, Arcads, AdGreetz, Glance / InMobi.
+- Réseau egta (Creative Cases) et presse professionnelle (Adweek, The Drum, Campaign, Ad Age, Marketing Week, Digiday, TVBEurope, Mediapost, Advanced Television, The Media Leader, Marketing Dive, Stratégies, CB News, La Réclame, Les Gens d'Internet).
