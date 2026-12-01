@@ -143,13 +143,13 @@ if (!E.edition || !isDate(E.edition.date) || !E.edition.title || !E.edition.note
 if (D.editions.some(e => e.date === (E.edition || {}).date)) err('une édition existe déjà à cette date');
 const hasRadar = Array.isArray(E.radar) && E.radar.length;
 if (!Array.isArray(E.ops) || (!E.ops.length && !hasRadar)) err('ops: au moins une opération (ou au moins une entrée "radar")');
-const RADAR_T = ['ecartee', 'piste'];
+const RADAR_T = ['ecartee', 'piste', 'payant'];
 (E.radar || []).forEach((r, i) => {
   const w = `radar ${i + 1}`;
   if (!r || typeof r.title !== 'string' || r.title.trim().length < 4) err(`${w}: title (marque × programme ou nom de l'opération) exigé`);
   if (!r || !url(r.url)) err(`${w}: url (lien http(s) de la source) exigé`);
   if (!r || typeof r.reason !== 'string' || r.reason.trim().length < 20) err(`${w}: reason = une phrase (20 caractères min.) qui explique pourquoi elle n'est pas publiée`);
-  if (!r || !RADAR_T.includes(r.type)) err(`${w}: type = "ecartee" (ne joue pas avec un programme ou pas une OPS) ou "piste" (dispositif impossible à décrire)`);
+  if (!r || !RADAR_T.includes(r.type)) err(`${w}: type = "ecartee" (ne joue pas avec un programme ou pas une OPS), "piste" (dispositif impossible à décrire) ou "payant" (article payant, rien de lisible au-delà du titre)`);
   if (r && r.country !== undefined && typeof r.country !== 'string') err(`${w}: country doit être un texte`);
 });
 const existingIds = new Set(D.ops.map(o => o.id)), existingTitles = new Set(D.ops.map(o => norm(o.title)));
