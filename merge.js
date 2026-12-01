@@ -104,7 +104,17 @@ const E = JSON.parse(fs.readFileSync(file, 'utf8'));
 const before = D.ops.length, keys = D.chapters.map(c => c.key);
 if (!E.edition || !isDate(E.edition.date) || !E.edition.title || !E.edition.note) err('edition: {date, title, note} exigés');
 if (D.editions.some(e => e.date === (E.edition || {}).date)) err('une édition existe déjà à cette date');
-if (!Array.isArray(E.ops) || !E.ops.length) err('ops: au moins une opération');
+const hasRadar = Array.isArray(E.radar) && E.radar.length;
+if (!Array.isArray(E.ops) || (!E.ops.length && !hasRadar)) err('ops: au moins une opération (ou au moins une entrée "radar")');
+const RADAR_T = ['ecartee', 'piste'];
+(E.radar || []).forEach((r, i) => {
+  const w = `radar ${i + 1}`;
+  if (!r || typeof r.title !== 'string' || r.title.trim().length < 4) err(`${w}: title (marque × programme ou nom de l'opération) exigé`);
+  if (!r || !url(r.url)) err(`${w}: url (lien http(s) de la source) exigé`);
+  if (!r || typeof r.reason !== 'string' || r.reason.trim().length < 20) err(`${w}: reason = une phrase (20 caractères min.) qui explique pourquoi elle n'est pas publiée`);
+  if (!r || !RADAR_T.includes(r.type)) err(`${w}: type = "ecartee" (ne joue pas avec un programme ou pas une OPS) ou "piste" (dispositif impossible à décrire)`);
+  if (r && r.country !== undefined && typeof r.country !== 'string') err(`${w}: country doit être un texte`);
+});
 const existingIds = new Set(D.ops.map(o => o.id)), existingTitles = new Set(D.ops.map(o => norm(o.title)));
 const added = [], skipped = [];
 TRENDS = (D.trends || []).map(t => t.key); TARGETS = D.targetSectors || [];
@@ -128,9 +138,10 @@ for (const [k, v] of Object.entries(E.chapters || {})) {
   if (v.retain) { checkRetain(k, v.retain, all); c.retain = v.retain; }
   if (v.question) c.question = v.question;
 }
-if (!added.length) err('aucune nouvelle opération à ajouter (toutes en doublon ?)');
+if (!added.length && !hasRadar) err('aucune nouvelle opération à ajouter (toutes en doublon ?)');
 if (errors.length) { console.error('ERREURS — rien n\'a été modifié :\n- ' + errors.join('\n- ')); process.exit(1); }
 D.editions.unshift(E.edition); D.updated = E.edition.date; D.ops.push(...added);
+if (hasRadar) D.radar = (Array.isArray(D.radar) ? D.radar : []).concat(E.radar.map(r => ({edition: E.edition.date, type: r.type, title: r.title.trim(), url: r.url, reason: r.reason.trim(), country: r.country || '', regie: r.regie || ''})));
 if ((E.trends || []).length) D.trends = (D.trends || []).concat(E.trends);
 if (D.ops.length < before) { console.error('Sécurité : des opérations auraient disparu. Abandon.'); process.exit(1); }
 save(D);

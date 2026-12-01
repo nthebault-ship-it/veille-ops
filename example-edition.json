@@ -211,5 +211,23 @@
       ]
     }
   ],
-  "_note_trends": "Ne déclare une nouvelle tendance dans \"trends\" QUE si aucune tendance existante ne convient évidemment. Sinon supprime la clé \"trends\". \"trendUpdates\" réécrit les 3 opportunités TF1 PUB de chaque tendance touchée."
+  "_note_trends": "Ne déclare une nouvelle tendance dans \"trends\" QUE si aucune tendance existante ne convient évidemment. Sinon supprime la clé \"trends\". \"trendUpdates\" réécrit les 3 opportunités TF1 PUB de chaque tendance touchée.",
+  "radar": [
+    {
+      "type": "piste",
+      "title": "Marque × Émission (exemple)",
+      "url": "https://exemple.com/article",
+      "reason": "Le dispositif dans l'émission n'est pas décrit : seul le titre de l'article est lisible.",
+      "country": "Royaume-Uni",
+      "regie": "ITV"
+    },
+    {
+      "type": "ecartee",
+      "title": "Marque × célébrité (exemple)",
+      "url": "https://exemple.com/autre",
+      "reason": "Pub avec une célébrité : elle ne joue avec les codes d'aucun programme.",
+      "country": "France",
+      "regie": ""
+    }
+  ]
 }

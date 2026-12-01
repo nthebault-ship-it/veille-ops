@@ -431,3 +431,13 @@ La veille porte UNIQUEMENT sur des opérations spéciales qui jouent avec les co
 - Exemple À REJETER : Burger King avec Didier Deschamps : c'est une pub avec une célébrité, elle ne joue avec aucun programme. Même chose pour : une pub avec un talent ou un créateur, un spot créé par l'IA, un format publicitaire technique (QR code, pub interactive, wallet), une offre commerciale ou de mesure d'une régie, un film publicitaire long ou original, une campagne musicale ou sociale sans programme.
 - Test avant chaque fiche : « Quel programme, et quels codes de ce programme (personnages, décor, mécanique de jeu, jury, vote, rubriques, ton, habillage, rendez-vous) la marque utilise-t-elle ? » Si tu ne peux pas répondre précisément, l'opération n'est pas publiée, quelle que soit sa créativité. Écris cette réponse (nom du programme et codes utilisés) dans `context` et dans `trendWhy` ou `mediaRole`.
 - Ce test passe avant la confiance : une opération douteuse peut être publiée en « Faible », une opération qui ne joue avec aucun programme ne l'est jamais.
+
+
+## 19. RADAR ET IMAGES (1er décembre 2026, V28 du site)
+
+**Radar** : le site a une page « Radar » qui montre à l'équipe ce que tu as vu mais pas publié. Dans le fichier d'édition, ajoute un tableau `radar` (voir example-edition.json) :
+- `type` = « ecartee » (repérée mais hors périmètre : ne joue avec aucun programme, simple pub, parrainage…) ou « piste » (joue peut-être avec un programme, mais impossible à décrire : titre seul, article illisible).
+- `title` (Marque × programme), `url` (la source), `reason` (une phrase claire, 20 caractères minimum), `country`, `regie`.
+- Mets-y tout ce que tu as sérieusement regardé et écarté, en particulier les campagnes avec des talents ou des célébrités : l'équipe veut voir ton tri. Une édition peut ne contenir que du radar si aucune opé n'est publiable.
+
+**Images** : le site affiche automatiquement `imageSrc`. Ce doit être une vraie image de l'opération (capture du programme, visuel de campagne avec la marque, photo du dispositif), pas un logo seul de régie ou de marque, ni une photo générique du siège ou d'une personne sans lien. Prends l'og:image de la source si elle convient, sinon la première grande image de l'article ; laisse vide si rien ne convient.
