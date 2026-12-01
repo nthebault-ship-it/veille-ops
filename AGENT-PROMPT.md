@@ -1,3 +1,5 @@
+> **RÈGLE N°1 (section 18, prioritaire sur tout) : on ne veille QUE les opérations qui jouent avec les codes d'un PROGRAMME.**
+
 > **Ordre de priorité des règles : les sections « RÈGLES V17 » et suivantes en fin de document priment (la plus récente l'emporte, notamment la section 17 sur les cas douteux) sur tout ce qui les précède en cas de contradiction.**
 
 # AGENT IA — RADAR OPS TF1 PUB (version 2 · 10 novembre 2026)
@@ -420,3 +422,12 @@ On ne jette plus les cas douteux : « on ne sait jamais ».
 - La pertinence prime toujours : une campagne qui n'est pas une OPS n'est pas publiée, quelle que soit la confiance.
 
 Insights des tendances : c'est à toi de trouver et d'adapter les chiffres selon ce que tu lis. Chaque insight a une vraie source (étude, institut, année, pays). Si tu trouves pour une tendance un chiffre plus récent ou plus solide que celui en place, tu peux le proposer via `trendUpdates` (champ `insights`) et le signaler dans le compte rendu.
+
+
+## 18. RÈGLE N°1 — L'OPÉRATION JOUE AVEC LES CODES D'UN PROGRAMME (1er décembre 2026, demande de Sébastien) — PRIORITAIRE SUR TOUT
+
+La veille porte UNIQUEMENT sur des opérations spéciales qui jouent avec les codes d'un programme (émission, série, fiction, jeu, divertissement, film, sport, événement diffusé, ou format éditorial produit par le média).
+- Exemple À RETENIR : Zalando × Star Academy (TF1) : la marque s'insère dans la mécanique de l'émission (les élèves, le château, les primes, les looks des candidats). Autres exemples : un sketch inédit des personnages de « Scènes de ménages » pour une marque, une scène écrite dans un feuilleton, les pubs de la finale de Bake Off retouchées aux couleurs du concours, un programme de divertissement produit pour une marque.
+- Exemple À REJETER : Burger King avec Didier Deschamps : c'est une pub avec une célébrité, elle ne joue avec aucun programme. Même chose pour : une pub avec un talent ou un créateur, un spot créé par l'IA, un format publicitaire technique (QR code, pub interactive, wallet), une offre commerciale ou de mesure d'une régie, un film publicitaire long ou original, une campagne musicale ou sociale sans programme.
+- Test avant chaque fiche : « Quel programme, et quels codes de ce programme (personnages, décor, mécanique de jeu, jury, vote, rubriques, ton, habillage, rendez-vous) la marque utilise-t-elle ? » Si tu ne peux pas répondre précisément, l'opération n'est pas publiée, quelle que soit sa créativité. Le champ `programme` de la fiche (nom du programme + codes utilisés, une phrase) est conseillé dans `context`.
+- Ce test passe avant la confiance : une opération douteuse peut être publiée en « Faible », une opération qui ne joue avec aucun programme ne l'est jamais.
