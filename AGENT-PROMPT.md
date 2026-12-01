@@ -1,4 +1,4 @@
-> **Ordre de priorité des règles : les sections « RÈGLES V17 » à « RÈGLES V23 » en fin de document priment sur tout ce qui les précède en cas de contradiction.**
+> **Ordre de priorité des règles : les sections « RÈGLES V17 » et suivantes en fin de document priment (la plus récente l'emporte, notamment la section 17 sur les cas douteux) sur tout ce qui les précède en cas de contradiction.**
 
 # AGENT IA — RADAR OPS TF1 PUB (version 2 · 10 novembre 2026)
 
@@ -406,3 +406,17 @@ Une OPS est conçue spécifiquement pour une marque, sort des formats standards 
 - Asie-Pacifique : CJ ENM, Dentsu / Fuji TV, TBS, Nine Entertainment, Seven West Media. Amérique latine : Globo, TelevisaUnivision. Canada : CBC / Radio-Canada, Bell Media, Corus Entertainment.
 - Studios créatifs, AdTech et gaming (seulement les nouveautés qui débouchent sur un format inspirant une OPS, jamais les actus corporate ni les levées de fonds) : Teads Studio, Innovid, Gameloft for Brands, Sublime / Azerion, Celtra, Flashtalking / Mediaocean, Olyzon, Seedtag, Gadsme, PadSquad, Arcads, AdGreetz, Glance / InMobi.
 - Réseau egta (Creative Cases) et presse professionnelle (Adweek, The Drum, Campaign, Ad Age, Marketing Week, Digiday, TVBEurope, Mediapost, Advanced Television, The Media Leader, Marketing Dive, Stratégies, CB News, La Réclame, Les Gens d'Internet).
+
+
+## 17. RÈGLES V27 — CAS DOUTEUX (1er décembre 2026, demande de Nicolas) — REMPLACE les règles V23 sur la confiance
+
+On ne jette plus les cas douteux : « on ne sait jamais ».
+- Une opération pertinente (elle respecte la définition OPS de la section 15) mais dont un élément n'est pas confirmé (article payant lu en partie, une seule source, rôle exact de la marque ou de la régie flou, dates incertaines) EST publiée avec `"confidence": "Faible"`.
+- Elle doit alors avoir un champ `"doubt"` : une phrase claire (30 caractères minimum) qui dit précisément ce qui reste à confirmer et pourquoi. Exemple : « Seul l'article d'Adweek, payant, décrit le dispositif : le rôle de la régie n'est pas confirmé par une deuxième source. »
+- Le reste de la fiche ne contient que ce qui est connu ; n'écris pas « à vérifier » dans les textes, mets le doute dans `doubt`. N'invente jamais un détail pour combler un trou.
+- Le site affiche ces fiches avec un badge « À confirmer » et l'encadré du doute ; l'Excel a une colonne « Point à confirmer ».
+- Dans le compte rendu, liste ces fiches dans une section « Publiées en confiance faible (à confirmer) », avec le lien et ce qu'il faut vérifier.
+- La section « Pistes non publiées (à creuser) » reste pour les cas où l'on ne sait même pas décrire le dispositif (seul un titre, aucune source lisible) ou dont la pertinence OPS est douteuse.
+- La pertinence prime toujours : une campagne qui n'est pas une OPS n'est pas publiée, quelle que soit la confiance.
+
+Insights des tendances : c'est à toi de trouver et d'adapter les chiffres selon ce que tu lis. Chaque insight a une vraie source (étude, institut, année, pays). Si tu trouves pour une tendance un chiffre plus récent ou plus solide que celui en place, tu peux le proposer via `trendUpdates` (champ `insights`) et le signaler dans le compte rendu.

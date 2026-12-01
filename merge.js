@@ -44,8 +44,9 @@ function checkOp(o, chapterKeys, where) {
   if (!['regie', 'inspiration'].includes(o.scope)) err(`${w}: scope = "regie" ou "inspiration"`);
   if (!Array.isArray(o.categories)) err(`${w}: categories doit être une liste`);
   if (o.imageSrc !== undefined && o.imageSrc !== '' && !url(o.imageSrc)) err(`${w}: imageSrc doit être une URL http(s) d'image, ou vide`);
-  if (!['Élevé', 'Moyen'].includes(o.confidence)) err(`${w}: confidence doit être « Élevé » ou « Moyen ». Une opération qu'on n'a pas pu vérifier n'est pas publiée : mets-la dans « Pistes non publiées » du compte rendu.`);
-  if (/(à|a) v(é|e)rifier|lecture partielle|(à|a) confirmer|non confirm/i.test([o.oneLine, o.concept, o.pitch].concat(o.facts || []).join(' '))) err(`${w}: fiche incomplète (« à vérifier », « à confirmer », « lecture partielle ») : on ne publie que des opérations comprises et sourcées.`);
+  if (!['Élevé', 'Moyen', 'Faible'].includes(o.confidence)) err(`${w}: confidence = « Élevé », « Moyen » ou « Faible »`);
+  if (o.confidence === 'Faible' && (typeof o.doubt !== 'string' || o.doubt.trim().length < 30)) err(`${w}: confiance « Faible » : remplis "doubt" (une phrase d'au moins 30 caractères qui dit précisément ce qui reste à confirmer et pourquoi)`);
+  if (o.confidence !== 'Faible' && /(à|a) v(é|e)rifier|lecture partielle|(à|a) confirmer|non confirm/i.test([o.oneLine, o.concept, o.pitch].concat(o.facts || []).join(' '))) err(`${w}: le texte contient « à vérifier » / « à confirmer » : passe la fiche en confiance « Faible » et explique le doute dans "doubt" au lieu de l'écrire dans le texte`);
   if (!Array.isArray(o.mechanics) || !o.mechanics.length || o.mechanics.length > 3 || o.mechanics.some(x => !MECHANICS.includes(x))) err(`${w}: mechanics = 1 à 3 mécaniques prises dans la liste : ${MECHANICS.join(' / ')}`);
   if (!TRENDS.includes(o.trend)) err(`${w}: trend = une tendance existante (${TRENDS.join(', ')}) ou une nouvelle tendance déclarée dans "trends" de l'édition`);
   if (!o.trendWhy || typeof o.trendWhy !== 'string' || o.trendWhy.length < 30) err(`${w}: trendWhy = une phrase qui explique pourquoi l'opération entre évidemment dans cette tendance`);
@@ -118,8 +119,9 @@ for (const o of (E.ops || [])) {
 const all = new Set([...D.ops.map(o => o.id), ...added.map(o => o.id)]);
 for (const [k, v] of Object.entries(E.trendUpdates || {})) {
   const t = (D.trends || []).find(x => x.key === k); if (!t) { err(`trendUpdates : tendance inconnue ${k}`); continue; }
-  if (!Array.isArray(v.opportunities) || v.opportunities.length !== 3 || v.opportunities.some(x => !x || !x.t || !x.d)) err(`trendUpdates ${k} : opportunities = exactement 3 {t, d}`);
-  else t.opportunities = v.opportunities;
+  if (!v.opportunities && !v.insights) err(`trendUpdates ${k} : donne "opportunities" et/ou "insights"`);
+  if (v.opportunities) { if (!Array.isArray(v.opportunities) || v.opportunities.length !== 3 || v.opportunities.some(x => !x || !x.t || !x.d)) err(`trendUpdates ${k} : opportunities = exactement 3 {t, d}`); else t.opportunities = v.opportunities; }
+  if (v.insights) { if (!Array.isArray(v.insights) || !v.insights.length || v.insights.length > 2 || v.insights.some(x => !x || !x.n || !x.l || !x.src || x.src.length < 8 || /non précisée|à compléter/i.test(x.src))) err(`trendUpdates ${k} : insights = 1 ou 2 {n, l, src} avec une vraie source (étude, institut, année)`); else t.insights = v.insights; }
 }
 for (const [k, v] of Object.entries(E.chapters || {})) {
   const c = D.chapters.find(c => c.key === k); if (!c) { err(`chapitre inconnu: ${k}`); continue; }
