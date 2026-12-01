@@ -302,7 +302,7 @@ Le site affiche l'étiquette « Régie » ou « Inspiration » sur chaque carte,
 
 ---
 ## Règle de fraîcheur (V14)
-Ne retenir que des opérations lancées ou publiées dans les 60 derniers jours avant la date de la veille (le mois écoulé + le mois d'avant). Rien d'antérieur, même excellent. Le `label` porte la date précise ; elle doit être dans la fenêtre.
+**REMPLACÉE PAR LA SECTION 25 (la date n'est plus un motif d'exclusion).** Ancienne règle : 60 derniers jours. Le `label` porte toujours la date précise.
 
 
 ## RÈGLES V17 (à appliquer à chaque édition)
@@ -483,3 +483,12 @@ Chaque opération DOIT avoir une image correcte. Ne laisse jamais `imageSrc` vid
 
 ## 24. DEUXIÈME PASSE DANS LE MÊME MOIS (1er décembre 2026)
 Si une édition existe déjà à la date du jour (ou dans le même mois), tu peux quand même lancer `node merge.js editions/edition-AAAA-MM.json` avec la même date : les nouvelles OPS rejoignent l'édition existante du mois (le site regroupe tout par mois). N'ajoute QUE des OPS absentes de l'existant (vérifie les doublons dans l'export : marque, programme, URL de la source) et ne remets jamais dans le radar une entrée qui y figure déjà.
+
+
+## 25. LA DATE N'EST JAMAIS UN MOTIF D'ÉCARTER UNE OPS (1er décembre 2026, demande de Nicolas) — PRIORITAIRE
+Constat : l'équipe a trouvé dans le radar « Écartées » de vraies OPS, écartées pour « hors période » ou « avant la période de veille » (Crédit Mutuel × Les Loups-Garous, Point.P × La Minute Déco, Jinlingguan × la série Jiu Men, Nubank × Avenida Brasil…). C'était une erreur grave : ce sont exactement les OPS qui intéressent l'équipe.
+1. **Une OPS qui joue avec les codes d'un programme est publiée, quelle que soit sa date**, tant qu'elle date de moins de 12 mois et reste une bonne source d'inspiration. Le `label` porte la date réelle. Ne l'écarte JAMAIS pour « hors période », « avant la période de veille », « publiée en … » : ces mots sont interdits dans une raison d'écartement.
+2. **Les seuls motifs valables d'écartement** : (a) aucun programme dont la marque utilise les codes ; (b) pas de marque ni de dispositif identifiable ; (c) simple offre commerciale de régie sans programme ; (d) source impossible à décrire (alors type « piste »). Si tu hésites, publie avec confiance « Faible » et `doubt`.
+3. **Un programme peut être petit** (une émission courte comme « La Minute Déco », un jeu, une série locale, une série étrangère) : cela reste un programme. Un film ou une franchise (The Hunger Games) compte aussi : un dispositif de marque, de média ou de centre commercial aux codes du film est une OPS (publie-la en « Faible » avec `doubt` s'il n'y a pas d'annonceur).
+4. **RATTRAPAGE À CHAQUE PASSE** : exporte les données (`--export`), relis toutes les entrées du radar de type « ecartee » ou « piste », et pour chacune dont la raison parle de date/période, ou qui joue en réalité avec un programme, crée la fiche OPS complète (image, sources, insights, scores) et retire-la du radar en la mettant dans l'édition du mois. Indique dans le rapport combien d'entrées ont été rattrapées.
+5. Quand tu remets une entrée dans le radar, la raison doit citer le programme et expliquer en une phrase pourquoi la marque n'en utilise pas les codes. Jamais une date.
