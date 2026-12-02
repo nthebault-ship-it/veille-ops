@@ -290,7 +290,7 @@ Le site affiche l'étiquette « Régie » ou « Inspiration » sur chaque carte,
 - Pas d'`image` pour les nouvelles opérations : c'est voulu. Le site affiche « Nouveau » et l'équipe ajoute les visuels elle-même.
 - `retain` de chaque chapitre : le réécrire en tenant compte de l'ensemble des opérations du chapitre (anciennes + nouvelles), 3 points, `ops` référençant des `id` existants.
 
-**Période** : les 60 derniers jours avant la date de lancement (voir la règle de fraîcheur).
+**Période** : recherche principale sur les 60 derniers jours, élargie jusqu'à 12 mois pour toute OPS qui joue avec un programme (voir la section 25 : la date n'écarte jamais une OPS).
 
 **Volume** : libre, de 6 à 15 opérations selon ce qui est trouvé, pas de quota. Accentuer surtout les régies TV (`scope: "regie"`) ; les `inspiration` complètent quand elles sont vraiment fortes.
 
