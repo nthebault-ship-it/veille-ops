@@ -45,6 +45,7 @@ function checkOp(o, chapterKeys, where) {
   if (!['regie', 'inspiration'].includes(o.scope)) err(`${w}: scope = "regie" ou "inspiration"`);
   if (!Array.isArray(o.categories)) err(`${w}: categories doit être une liste`);
   if (o.imageSrc !== undefined && o.imageSrc !== '' && !url(o.imageSrc)) err(`${w}: imageSrc doit être une URL http(s) d'image, ou vide`);
+  if (o.gallery !== undefined && (!Array.isArray(o.gallery) || o.gallery.length > 6 || o.gallery.some(g => !g || !url(g.src) || (g.cap !== undefined && (typeof g.cap !== 'string' || g.cap.length > 120))))) err(`${w}: gallery = 0 à 6 photos de l'opération {src: URL http(s) d'image, cap: légende de 120 caractères max}, jamais le logo seul ni une image d'un autre programme`);
   if (!['Élevé', 'Moyen', 'Faible'].includes(o.confidence)) err(`${w}: confidence = « Élevé », « Moyen » ou « Faible »`);
   if (o.confidence === 'Faible' && (typeof o.doubt !== 'string' || o.doubt.trim().length < 30)) err(`${w}: confiance « Faible » : remplis "doubt" (une phrase d'au moins 30 caractères qui dit précisément ce qui reste à confirmer et pourquoi)`);
   if (o.confidence !== 'Faible' && /(à|a) v(é|e)rifier|lecture partielle|(à|a) confirmer|non confirm/i.test([o.oneLine, o.concept, o.pitch].concat(o.facts || []).join(' '))) err(`${w}: le texte contient « à vérifier » / « à confirmer » : passe la fiche en confiance « Faible » et explique le doute dans "doubt" au lieu de l'écrire dans le texte`);
@@ -104,24 +105,33 @@ if (process.argv[2] === '--images') {
   fs.mkdirSync('img', {recursive: true});
   (async () => {
     let done = 0, kept = 0; const fails = [];
+    const copyImg = async (id, u) => {
+      const r = await fetch(u, {headers: {'User-Agent': UA, 'Accept': 'image/*,*/*'}, redirect: 'follow'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      let buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length < 2000 || buf.length > 15e6) throw new Error('taille ' + buf.length);
+      const head = buf.subarray(0, 12).toString('hex');
+      const isImg = /^ffd8ff|^89504e47|^52494646|^47494638/.test(head);
+      if (!isImg) throw new Error('pas une image');
+      let ext = head.startsWith('89504e47') ? '.png' : head.startsWith('52494646') ? '.webp' : head.startsWith('47494638') ? '.gif' : '.jpg';
+      const py = spawnSync('python3', ['-c', PY], {input: buf, maxBuffer: 50e6});
+      if (py.status === 0 && py.stdout && py.stdout.length > 1000) { buf = py.stdout; ext = '.jpg'; }
+      const name = crypto.createHash('sha1').update(id + '|' + u).digest('hex').slice(0, 16) + ext;
+      fs.writeFileSync(path.join('img', name), buf);
+      return BASE + name;
+    };
     for (const o of D.ops) {
       const u = o.imageSrc || '';
-      if (!url(u) || u.startsWith(BASE)) { if (u.startsWith(BASE)) kept++; continue; }
-      try {
-        const r = await fetch(u, {headers: {'User-Agent': UA, 'Accept': 'image/*,*/*'}, redirect: 'follow'});
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        let buf = Buffer.from(await r.arrayBuffer());
-        if (buf.length < 2000 || buf.length > 15e6) throw new Error('taille ' + buf.length);
-        const head = buf.subarray(0, 12).toString('hex');
-        const isImg = /^ffd8ff|^89504e47|^52494646|^47494638/.test(head);
-        if (!isImg) throw new Error('pas une image');
-        let ext = head.startsWith('89504e47') ? '.png' : head.startsWith('52494646') ? '.webp' : head.startsWith('47494638') ? '.gif' : '.jpg';
-        const py = spawnSync('python3', ['-c', PY], {input: buf, maxBuffer: 50e6});
-        if (py.status === 0 && py.stdout && py.stdout.length > 1000) { buf = py.stdout; ext = '.jpg'; }
-        const name = crypto.createHash('sha1').update(o.id + '|' + u).digest('hex').slice(0, 16) + ext;
-        fs.writeFileSync(path.join('img', name), buf);
-        o.imageOrig = u; o.imageSrc = BASE + name; done++;
-      } catch (e) { fails.push(`${o.id} (${e.message})`); }
+      if (url(u) && !u.startsWith(BASE)) {
+        try { const n = await copyImg(o.id, u); o.imageOrig = u; o.imageSrc = n; done++; } catch (e) { fails.push(`${o.id} (${e.message})`); }
+      } else if (u.startsWith(BASE)) kept++;
+      // photos de l'opération (galerie) : même copie dans img/
+      for (const g of (Array.isArray(o.gallery) ? o.gallery : [])) {
+        const gu = g && g.src || '';
+        if (!url(gu)) continue;
+        if (gu.startsWith(BASE)) { kept++; continue; }
+        try { const n = await copyImg(o.id, gu); g.orig = gu; g.src = n; done++; } catch (e) { fails.push(`${o.id} galerie (${e.message})`); }
+      }
     }
     save(D);
     console.log(`OK : ${done} image(s) copiée(s) dans img/, ${kept} déjà copiée(s).` + (fails.length ? `\nÉchecs (l'image d'origine reste en lien) : ${fails.join(', ')}` : ''));

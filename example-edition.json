@@ -125,7 +125,17 @@
         "q": "Enhance is a pivotal addition to our product suite.",
         "who": "David Amodio, Channel 4"
       },
-      "scope": "regie"
+      "scope": "regie",
+      "gallery": [
+        {
+          "src": "https://exemple.fr/photo-plateau.jpg",
+          "cap": "Le plateau de l'émission aux couleurs de la marque"
+        },
+        {
+          "src": "https://exemple.fr/photo-produit.jpg",
+          "cap": "Le produit dans la scène"
+        }
+      ]
     }
   ],
   "chapters": {

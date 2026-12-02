@@ -560,3 +560,15 @@ Pour les régies sans adresse vérifiée (CANAL+ Brand Solutions, DPG Media, Ste
 2. Pour chaque OPS trouvée dans la presse, remonte à la source originale (communiqué de la régie ou de la marque, cas EGTA) et cite-la dans `sources`.
 3. Quand un palmarès est publié (Cannes Lions en juin, Eurobest en novembre, Effie en automne), relis ses catégories Entertainment, Brand Experience, Media et Partnerships : ce sont de bonnes pistes pour le radar et le rattrapage.
 4. Dans le compte rendu, ajoute une rubrique « Sources » : celles qui ont donné des OPS, celles qui n'ont rien donné, celles qui étaient illisibles ou qui ont changé d'adresse, et les nouvelles sources utiles trouvées en route (avec l'adresse exacte, que Nicolas ajoutera à cette liste).
+
+## 29. PHOTOS DE L'OPÉRATION DANS LA FICHE (2 décembre 2026, demande de Nicolas) — PRIORITAIRE
+Quand on ouvre une fiche, l'équipe veut voir l'opération en vrai pour s'en faire une idée : le plateau, le décor, le produit dans la scène, le lieu, la campagne. Pour chaque nouvelle OPS, ajoute le champ `gallery` : une liste de 2 à 6 photos, quand elles existent.
+Format : `"gallery": [{"src": "https://…/photo.jpg", "cap": "Légende simple de ce qu'on voit (120 caractères max)"}]`.
+1. **Où chercher** : la page de l'article, le communiqué de la régie ou de la marque, le dossier de presse, la page de la société de production, le compte de la marque, les images d'une vidéo. Ouvre la page et relève les balises image (`img`, `srcset`, `og:image`) : prends la plus grande version.
+2. **Ce qu'on garde** : des images de l'opération elle-même (capture du programme avec la marque, scène, plateau, décor, produit, lieu éphémère, visuels de la campagne). Largeur de 600 px minimum.
+3. **Ce qu'on ne garde jamais** : un logo seul, un portrait sans lien, une image d'un autre programme ou d'une autre marque, une capture d'écran du site, une publicité pour autre chose, une même image en double (y compris celle déjà utilisée dans `imageSrc`).
+4. **Légende** : une phrase courte en français simple qui dit ce qu'on voit (« L'équipe de Lift You Up au pied du caddie géant »). Pas de légende inventée : décris seulement ce que montre l'image.
+5. **S'il n'y a pas de photo utilisable, mets `"gallery": []`** : rien n'est affiché, et ce n'est pas une erreur. Ne passe pas plus de quelques minutes par OPS sur cette recherche.
+6. `node merge.js --images` copie ces photos dans img/ comme l'image principale (liste d'échecs : réessaie avec une autre version, sinon retire la photo). Ne retraite pas les photos des éditions précédentes.
+7. Dans le compte rendu, ajoute une ligne « Photos » : combien d'OPS ont une galerie, combien n'en ont pas.
+
