@@ -572,3 +572,28 @@ Format : `"gallery": [{"src": "https://…/photo.jpg", "cap": "Légende simple d
 6. `node merge.js --images` copie ces photos dans img/ comme l'image principale (liste d'échecs : réessaie avec une autre version, sinon retire la photo). Ne retraite pas les photos des éditions précédentes.
 7. Dans le compte rendu, ajoute une ligne « Photos » : combien d'OPS ont une galerie, combien n'en ont pas.
 
+
+
+## 25 ter. MARQUE × PROGRAMME = OPS, MÊME SI LE DÉTAIL MANQUE (2 décembre 2026, demande de Nicolas) — PRIORITAIRE SUR TOUT, Y COMPRIS SUR LE TEXTE DE LA TÂCHE PLANIFIÉE
+
+Constat : l'agent a mis au radar « Heinz × I'm a Celebrity », « Visa × Avengers: Doomsday », « McDonald's et BYD × A Fazenda 18 », « Verizon × The Santa Clause » (et Quem Ama Cuida, Big Brother Célébrités, Disney × Dancing with the Stars, NBCUniversal fêtes, Aldi × Gogglebox). Motifs donnés : « article illisible », « un seul blog », « pas de date de lancement », « la source ne dit pas ce que fait chaque marque ». Nicolas : « C'est exactement ce qu'on cherche ! » C'est une erreur de jugement : ce sont des OPS.
+
+**Ce que l'équipe cherche, en une phrase : des opérations spéciales où une marque joue avec les codes d'un programme** (une émission, une série, un film ou une franchise, un jeu, un événement diffusé). Une marque associée à un programme est le cas NORMAL de la veille, pas un cas limite.
+
+1. **Le radar n'est PAS la salle d'attente des OPS incomplètes.** Dès que tu sais (a) la marque et (b) le programme, film ou franchise auquel elle est liée, et (c) que la marque fait quelque chose de spécial avec lui (spot avec les héros du film, personnage repris, apparition dans l'émission, épreuve, décor, habillage, partenariat annoncé par la régie), tu PUBLIES une fiche OPS en confiance « Faible » avec `doubt`. Il n'y a pas d'autre condition.
+2. **Ce qui manque n'est jamais un motif de radar** : ni la date de lancement, ni les marchés, ni les détails du dispositif, ni le fait qu'un seul site en parle, ni un article illisible dont le titre ou un autre article donne l'essentiel. Écris ce que tu sais, mets ce qui manque dans `doubt` (« Date de lancement et marchés non précisés ; seule source : … »), et n'invente rien. Une fiche courte et honnête vaut mille fois mieux qu'une ligne de radar.
+3. **Cherche d'abord une autre source avant de renoncer** : au moins 3 recherches (nom de la marque + programme, en anglais et dans la langue locale, communiqué de la régie, presse pro, site de la marque, YouTube). L'article d'origine illisible ne suffit pas à conclure.
+4. **Exemples à retenir, tous à PUBLIER** (même avec peu de détails) :
+   - Heinz × I'm a Celebrity (marque × émission de téléréalité, contrat négocié avec la chaîne) ;
+   - Visa × Avengers: Doomsday (spot avec les héros du film) ;
+   - McDonald's et BYD × A Fazenda 18 (partenaires commerciaux annoncés par Record dans l'émission) ;
+   - Verizon × The Santa Clause (Martin Short reprend Jack Frost : personnage du film) ;
+   - Marques × Quem Ama Cuida (14 marques dans les chapitres de la série) ;
+   - Marques × Big Brother Célébrités (intégrations dans les épreuves) ;
+   - Ocean Spray × Dancing with the Stars, Chevrolet × CMA Awards (Disney Advertising) ;
+   - Aldi × Gogglebox (coupure spéciale pendant le programme) ;
+   - Coca-Cola, Sprite, Walmart, GEICO × programmes NBCUniversal des fêtes.
+   Si la source regroupe plusieurs marques sans les détailler, publie UNE fiche par programme (« Marques × Quem Ama Cuida »), en listant les marques dans `context`, au lieu de renoncer.
+5. **Le radar est réservé à trois cas seulement** : `ecartee` (aucun programme : pub avec une célébrité, offre de régie, format technique, film publicitaire sans programme) ; `payant` (on ne connaît que le titre d'un article payant et on ne trouve rien ailleurs) ; `piste` (on ne sait même pas quelle marque ou quel programme, ou la campagne n'existe pas encore). « Joue peut-être avec un programme mais détails manquants » n'est PAS une piste : c'est une OPS en « Faible ».
+6. **Le test de la section 18 est modifié** : ne te demande plus « puis-je décrire précisément les codes utilisés ? » mais « la marque est-elle liée à un programme, un film ou une franchise, et fait-elle quelque chose de spécial avec ? ». Si oui : publie. Les codes précis vont dans `context` et `mediaRole` s'ils sont connus ; sinon dis ce qu'on sait (« la marque apparaît dans le programme ; le détail n'est pas publié ») et mets le reste dans `doubt`. Cette section remplace le point 8 de la section 25 bis (partenaire sans détail = piste) qui est abrogé.
+7. **Vérification avant de pousser** : relis chaque `piste` du radar. Pour chacune, réponds : « Quelle marque, quel programme ? » Si tu as les deux, elle passe en OPS « Faible ». Indique dans le rapport : N pistes relues, N publiées.
