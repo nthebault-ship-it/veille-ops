@@ -312,9 +312,9 @@ Ne cherche JAMAIS d'actualités de TF1, TF1 PUB, TF1+, TF1 Info, des chaînes ou
 
 ### 2. Deux champs obligatoires par opération : `oneLine` et `concept`
 Interprète le communiqué ou l'article avec soin : comprends ce qui a RÉELLEMENT été fait avant d'écrire. Rédige pour quelqu'un qui ne connaît ni la marque, ni l'émission, ni le jargon.
-- `oneLine` : UNE seule phrase (300 caractères max) qui dit concrètement qui a fait quoi, où, et comment. En la lisant seule, on doit comprendre le dispositif. Interdit : titre reformulé, formule vague (« 21 marques à l'honneur »), jargon non expliqué.
+- `oneLine` : 1 à 2 phrases courtes (380 caractères max) qui dit concrètement qui a fait quoi, où, et comment. En la lisant seule, on doit comprendre le dispositif. Interdit : titre reformulé, formule vague (« 21 marques à l'honneur »), jargon non expliqué.
   Mauvais : « Love Island USA : 21 marques ». Bon : « Sur Peacock, la régie a vendu à 21 marques une place dans Love Island USA : produits dans la villa, sponsoring de l'émission d'après, pubs tournées avec les candidats. »
-- `concept` : 2 à 3 phrases exactement, « c'est quoi le concept » : le principe, comment ça marche, ce que voit ou fait le public. Explique les termes techniques (un « rider », un « pre-roll »…). Les chiffres vont dans `results`.
+- `concept` : 2 à 6 phrases courtes, « c'est quoi le concept » : le principe, comment ça marche, ce que voit ou fait le public. Explique les termes techniques (un « rider », un « pre-roll »…). Les chiffres vont dans `results`.
 - Article partiel ou payant : fais au mieux, dis clairement ce qui est connu, écris « À vérifier » dans le texte et confidence = « À vérifier ». N'invente jamais un détail.
 `merge.js` refuse une opération sans ces deux champs ou avec un nombre de phrases incorrect.
 
@@ -504,3 +504,12 @@ Constat : l'équipe a trouvé dans le radar « Écartées » de vraies OPS, éca
 Le bandeau « Réinventer pour TF1 PUB » doit permettre de comprendre en 20 secondes ce que l'équipe pourrait vendre. Pour chaque nouvelle OPS, ajoute le champ `tf1Ideas` : EXACTEMENT 3 idées, de la moins chère à la plus ambitieuse. Elles s'ajoutent à `forTF1`, `concepts` et `adaptations`, qui restent obligatoires.
 Chaque idée : `{ "b": "Petit budget" | "Budget moyen" | "Opération signature", "t": titre court et concret, "prog": UN programme TF1 réel (Koh-Lanta, Star Academy, The Voice, Danse avec les stars, Les 12 coups de midi, Ninja Warrior, Mask Singer, Demain nous appartient, Une famille en or…), "brand": le type d'annonceur (« Une banque ou une assurance »), "scene": 2 à 3 phrases qui décrivent CE QU'ON VOIT à l'écran, comme si on racontait la séquence à quelqu'un, "how": une phrase sur ce qu'il faut produire et où ça passe (TV, TF1+, réseaux, durée), avec la contrainte utile (accord de la production, mention publicitaire), "why": une phrase qui explique pourquoi ce programme et cet annonceur vont ensemble }`.
 Règles : trois programmes TF1 différents si possible ; jamais le JT ni LCI ; des mots simples, aucun jargon ; pas de personne réelle citée (candidat, animateur) comme participant à l'idée ; ce sont des pistes à valider, jamais des offres disponibles ; l'idée doit reprendre le mécanisme de l'OPS source adapté au programme TF1 choisi.
+
+## 27. ÉCRIRE EN FRANÇAIS SIMPLE (2 décembre 2026, demande de Nicolas) — PRIORITAIRE
+Constat : les textes étaient difficiles à lire (phrases longues, tournures savantes, jargon). N'importe qui, même sans connaître la télévision, doit comprendre chaque OPS à la première lecture. Cette règle s'applique à tous les champs lus par l'équipe : `oneLine`, `mediaRole`, `concept`, `why`, `trendWhy`, `forTF1`, `steps`, `context`, `insights`.
+1. **Phrases courtes** : 20 mots au maximum, une seule idée par phrase. Sujet, verbe, complément. Pas de longue incise entre virgules.
+2. **Mots simples** : « pause pub » plutôt que « coupure », « écran de pub », « partenaire » ; « sponsor principal » plutôt que « sponsor-titre » ; « jeu » plutôt que « mécanique ». Évite : dispositif, activation, déclinaison, écosystème, déployer, intégrer, capitaliser, en écho à.
+3. **Explique chaque terme technique en quelques mots** la première fois (placement de produit, parrainage, pre-roll, hologramme…). Un nom propre étranger (émission, personnage) est suivi de ce que c'est : « Quem Ama Cuida (un feuilleton de Globo) ».
+4. **Raconte ce qu'on voit** : qui fait quoi, où, quand, avec quel résultat. Un exemple concret vaut mieux qu'une idée générale.
+5. **Pas de fait inventé** : on simplifie les mots, jamais les faits. Chiffres, dates et noms restent exacts.
+6. **Test final** : relis chaque phrase à voix haute. Si tu dois la relire pour la comprendre, coupe-la en deux.

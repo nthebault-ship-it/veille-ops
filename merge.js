@@ -33,8 +33,8 @@ function checkOp(o, chapterKeys, where) {
   for (const k of ['label', 'title', 'oneLine', 'concept', 'pitch', 'why', 'forTF1', 'adaptations', 'confidence']) if (!o[k] || typeof o[k] !== 'string') err(`${w}: champ "${k}" manquant`);
   const ABBR = /\b(janv|févr|fév|avr|juil|sept|oct|nov|déc|env|cf|etc|M|Mme|St|vs|n°)\.(?=\s)/gi;
   const nb = s => (String(s).replace(ABBR, '$1').match(/[.!?](\s|$)/g) || []).length;
-  if (typeof o.oneLine === 'string' && (nb(o.oneLine) !== 1 || o.oneLine.length > 300)) err(`${w}: oneLine = UNE seule phrase claire (300 caractères max)`);
-  if (typeof o.concept === 'string' && (nb(o.concept) < 2 || nb(o.concept) > 3)) err(`${w}: concept = 2 à 3 phrases`);
+  if (typeof o.oneLine === 'string' && (nb(o.oneLine) < 1 || nb(o.oneLine) > 2 || o.oneLine.length > 380)) err(`${w}: oneLine = 1 à 2 phrases courtes (380 caractères max)`);
+  if (typeof o.concept === 'string' && (nb(o.concept) < 2 || nb(o.concept) > 6)) err(`${w}: concept = 2 à 6 phrases courtes`);
   if (!Array.isArray(o.scores) || o.scores.length !== 5 || o.scores.some(n => !Number.isFinite(n) || n < 0 || n > 10)) err(`${w}: scores = 5 notes entre 0 et 10`);
   if (!Array.isArray(o.sources) || !o.sources.length || o.sources.some(s => !s || !s.label || !url(s.url))) err(`${w}: au moins une source {label,url} valide`);
   if (!Array.isArray(o.facts) || !o.facts.length) err(`${w}: facts manquants`);
