@@ -396,7 +396,7 @@ Scoring : `scores` = Originalité, Innovation, Potentiel TF1 PUB, Facilité, Pot
 ### 15. Ce qu'est une OPS (définition de l'équipe)
 Une OPS est conçue spécifiquement pour une marque, sort des formats standards et capitalise sur l'écosystème d'un groupe média. Question clé : « Y a-t-il quelque chose de spécialement imaginé, créé, intégré ou détourné pour cette marque, au-delà de l'achat et de la diffusion classique d'un espace ? ». Ne te limite pas aux mots « brand content » ou « opération spéciale » : repère aussi partenariats, intégrations, activations, expériences de marque, formats spéciaux, contenus sponsorisés, campagnes événementielles, puis vérifie les critères. Écarte une campagne dont l'intérêt repose seulement sur la créativité du film, de l'affiche ou du message. Le but : repérer de nouveaux usages en OPS qui nourrissent la créativité de TF1 PUB, pas une veille générale de la créativité publicitaire. (La règle de pertinence V23 reste prioritaire : une opération dont on ne peut pas encore trancher va dans « Pistes non publiées ».)
 
-### 16. Sources élargies (liste non limitative, toujours privilégier la source originale)
+### 16. Sources élargies (liste non limitative, toujours privilégier la source originale) — COMPLÉTÉE PAR LA SECTION 28 (adresses à ouvrir à chaque passe)
 - Marchés : priorité 1 France, Belgique, Royaume-Uni, Allemagne, Pays-Bas, Italie, Espagne, pays nordiques, Suisse ; priorité 2 reste de l'Europe, États-Unis, Canada, Amérique latine ; priorité 3 Asie-Pacifique, Moyen-Orient, Afrique. Cherche dans les langues locales, restitue en français. Ne te limite pas aux marchés anglophones.
 - États-Unis : NBCUniversal / Comcast Advertising (Peacock, NBC), Disney Advertising (Hulu, ABC, ESPN), Paramount Advertising (CBS, MTV, Pluto TV), Warner Bros. Discovery (Max, HBO), Fox Advertising / Tubi, Amazon Ads (Prime Video), YouTube, Netflix Ads, Roku, Samsung Ads, VIZIO Ads, iHeartMedia, Spotify Ads, Twitch Ads, Roblox Ads, TikTok for Business, Meta, Instagram, Snap, Pinterest.
 - Royaume-Uni : Channel 4 (4Sales), ITV Commercial, Sky Media UK, Virgin Media, Bauer Media UK.
@@ -513,3 +513,50 @@ Constat : les textes étaient difficiles à lire (phrases longues, tournures sav
 4. **Raconte ce qu'on voit** : qui fait quoi, où, quand, avec quel résultat. Un exemple concret vaut mieux qu'une idée générale.
 5. **Pas de fait inventé** : on simplifie les mots, jamais les faits. Chiffres, dates et noms restent exacts.
 6. **Test final** : relis chaque phrase à voix haute. Si tu dois la relire pour la comprendre, coupe-la en deux.
+
+## 28. LISTE DE SOURCES À OUVRIR À CHAQUE PASSE (2 décembre 2026, demande de Nicolas) — PRIORITAIRE
+Nicolas veut une veille « blindée » : à chaque passe 1, ouvre ces sites, un par un, avant de passer aux recherches par mots-clés. Ces adresses ont été vues ou vérifiées. Si une adresse ne répond plus, cherche le site par son nom et note la nouvelle adresse dans ton compte rendu (rubrique « Sources »). Ces consignes complètent la section 16 et celles du message de la tâche ; en cas de contradiction sur l'écriture des textes, c'est la section 27 qui l'emporte.
+
+### A. Régies, chaînes et plateformes (communiqués, études de cas, newsroom)
+- EGTA (cas créatifs) : https://www.egta.com/
+- Channel 4, presse (4Sales) : https://www.channel4.com/press/news
+- ITV Media, études de cas et parrainage : https://www.itvmedia.co.uk/case-studies et https://www.itvmedia.co.uk/section/entertain/tv-sponsorship
+- ITV, équipe commerciale : https://careers.itv.com/teams/media-entertainment/commercial/sales-operations
+- Sky Media UK, études de cas : https://www.skymedia.co.uk/case-studies/
+- Disney Advertising UK : https://press.disney.co.uk/
+- NBCUniversal : https://www.nbcuniversal.com/
+- Amazon Ads (communiqués) : https://press.aboutamazon.com/
+- M6 Unlimited : https://m6unlimited.fr/
+- France TV Publicité : https://www.francetvpub.fr/ (illisible en novembre 2026 : essaie, sinon passe par la presse pro)
+- Ad Alliance (RTL Allemagne) : https://www.ad-alliance.de/
+- Seven.One Media (via Presseportal) : https://www.presseportal.de/nr/42713
+- Paramount Australie et Nouvelle-Zélande : https://www.paramountanz.com.au/
+- Nine for Brands (Australie) : https://www.nineforbrands.com.au/
+- Bell Media (Canada) : https://www.bellmedia.ca/advertising-sales/
+Pour les régies sans adresse vérifiée (CANAL+ Brand Solutions, DPG Media, Ster, Sanoma, MFE Advertising, Atresmedia Publicidad, Rai Pubblicità, Globo, Record, CJ ENM, Fuji TV), cherche leur nom suivi de « case », « branded », « partenariat » ou de l'équivalent local, et passe par EGTA, la presse pro et les palmarès qui les citent souvent.
+
+### B. Presse professionnelle
+- France : CB News https://www.cbnews.fr/ ; La Réclame https://lareclame.fr/ ; The Media Leader France https://fr.themedialeader.com/ ; Stratégies https://www.strategies.fr/
+- Royaume-Uni et Europe : Campaign https://www.campaignlive.com/ ; The Drum https://www.thedrum.com/ ; Advanced Television https://www.advanced-television.com/ ; TVBEurope https://www.tvbeurope.com/ ; Mediacat https://mediacat.uk/ ; Marketing Week https://www.marketingweek.com/ ; LBB https://lbbonline.com/
+- Allemagne : Horizont https://www.horizont.net/ ; W&V https://www.wuv.de/
+- Espagne : Reason Why https://www.reasonwhy.es/ ; Marketing Directo https://www.marketingdirecto.com/
+- États-Unis : Adweek https://www.adweek.com/ ; Mediapost https://www.mediapost.com/ ; Marketing Dive https://www.marketingdive.com/ ; Marketing Brew https://www.marketingbrew.com/ ; ContentGrip https://www.contentgrip.com/
+- Australie : Mediaweek https://www.mediaweek.com.au/ ; Mi-3 https://www.mi-3.com.au/ ; B&T https://www.bandt.com.au/ ; Adnews https://www.adnews.com.au/
+- Brésil : Meio & Mensagem https://www.meioemensagem.com.br/ ; Propmark https://propmark.com.br/ ; Marcas pelo Mundo https://marcaspelomundo.com.br/
+- Chine : Pedaily https://news.pedaily.cn/
+- Distribution et retail : A1 Retail Magazine https://www.a1retailmagazine.com/
+- Études et cas : Thinkbox (parrainage et contenus de marque, Royaume-Uni) https://www.thinkbox.tv/how-to-use-tv/sponsorship-and-content/ ; WARC (études de cas, souvent payantes, lis le résumé) https://www.warc.com/en/case-studies
+
+### C. Palmarès et festivals (les OPS déjà primées sont les plus solides)
+- Cannes Lions, actualités et palmarès (Entertainment, Brand Experience, Media, Creative Strategy) : https://www.canneslions.com/news
+- Eurobest : https://www.eurobest.com/news
+- Effie Awards, bibliothèque de cas : https://www.effie.org/cases ; Effie Europe (EACA) : https://eaca.eu/
+- Grand Prix Stratégies, Grand Prix des Régies de l'Année, Grand Prix des Agences de l'Année : cherche les palmarès sur https://www.strategies.fr/, https://www.cbnews.fr/ et https://lareclame.fr/
+- Shots (palmarès commentés) : https://shots.net/ ; Contagious : https://www.contagious.com/ ; Creative Review : https://www.creativereview.co.uk/
+- D&AD, Epica, Clio : cherche le palmarès de l'année en cours.
+
+### D. Méthode
+1. Passe 1 = parcourir A, B puis C, en regardant les 60 derniers jours. Sur les sites de régies, ouvre la page « news », « press » ou « case studies ». Sur la presse pro, cherche « branded entertainment », « intégration », « partenariat », « parrainage », « in-show » et l'équivalent local.
+2. Pour chaque OPS trouvée dans la presse, remonte à la source originale (communiqué de la régie ou de la marque, cas EGTA) et cite-la dans `sources`.
+3. Quand un palmarès est publié (Cannes Lions en juin, Eurobest en novembre, Effie en automne), relis ses catégories Entertainment, Brand Experience, Media et Partnerships : ce sont de bonnes pistes pour le radar et le rattrapage.
+4. Dans le compte rendu, ajoute une rubrique « Sources » : celles qui ont donné des OPS, celles qui n'ont rien donné, celles qui étaient illisibles ou qui ont changé d'adresse, et les nouvelles sources utiles trouvées en route (avec l'adresse exacte, que Nicolas ajoutera à cette liste).
