@@ -623,3 +623,93 @@ Constat : Sébastien veut aussi les OPS de YouTubeurs et de créateurs, et surto
 6. **Recherches à ajouter à chaque passe** (en plus de la section 21, dans les langues locales) : « brand integration YouTube series », « branded series creator », « YouTuber show brand partnership », « Twitch branded show », « TikTok series sponsored brand », « creator-led format advertiser », « émission YouTubeur partenariat marque », « web-série de marque créateur », « intégration de marque émission YouTube », « partenariat marque émission réseaux sociaux », « social-first branded content TV show », « Markenkooperation YouTuber Format », « branded content youtuber programa ». Parcours aussi : YouTube Culture & Trends et Think with Google, TikTok for Business (études de cas), Twitch Advertising, Meta Business (cas clients), les newsrooms des MCN et agences de créateurs (Webedia, Brut, Mediakeys, Reech, Kolsquare, Influence4You, Dentsu Creator), Influencer Marketing Hub, Social Samosa, Campaign et Strategies (rubriques créateurs), les palmarès Cannes Lions (Social & Creator, Entertainment), Effie, Epica, Social Media Week.
 7. **Équilibre** : à chaque édition, vise au moins quelques fiches issues de YouTube, des réseaux sociaux ou d'émissions avec créateurs. Si aucune n'est trouvée, écris dans le compte rendu les requêtes lancées et les sites ouverts, et ne remplis pas avec une pub classique.
 8. **Rattrapage** : relis le radar (écartées et pistes) et les OPS déjà écartées pour « c'est un créateur » ou « campagne sociale sans programme » : celles qui jouent avec un format identifiable passent en fiche OPS. Indique dans le rapport : N entrées relues, N republiées, N nouvelles fiches créateurs / réseaux sociaux / émissions.
+
+
+## 31. LISTE COMPLÈTE DES SITES : ILS SE PARCOURENT TOUS, PAS SEULEMENT LES PRIORITAIRES (4 décembre 2026, demande de Nicolas) — PRIORITAIRE
+Nicolas craint que l'agent ne se limite aux sources prioritaires. Règle : à chaque passe 1, tu ouvres CHAQUE site de la liste ci-dessous, ligne par ligne, y compris ceux qui ne sont pas marqués ✔ (marqués ○ : l'adresse est à confirmer, cherche le site par son nom si elle ne répond pas). Tu ne sautes aucune ligne, même si les premières sources ont déjà donné beaucoup d'OPS. Dans le compte rendu, rubrique « Sources » : un tableau avec chaque site et son état (OPS trouvées / rien / illisible / adresse changée), et le nombre de sites ouverts sur le total. Ces sites s'ajoutent à ceux des sections 16 et 28 et à la section 30 pour YouTube et les réseaux sociaux.
+
+Légende : ✔ = adresse vue ou vérifiée · ○ = adresse officielle habituelle, à confirmer par l'agent (s'il ne répond pas : chercher le site par son nom et noter la bonne adresse dans le compte rendu).
+Règle : l'agent ouvre CHAQUE ligne, une par une, pas seulement les « prioritaires ». Il note dans le compte rendu ce qui a donné des OPS, ce qui n'a rien donné, ce qui était illisible.
+
+## A. Régies TV et chaînes concurrentes (page « news », « press » ou « case studies »)
+
+### France
+- ✔ M6 Unlimited (M6 Publicité) : https://m6unlimited.fr/
+- ✔ France TV Publicité : https://www.francetvpub.fr/ (illisible en novembre : sinon presse pro)
+- ✔ CANAL+ Brand Solutions : https://www.canalplusbrandsolutions.fr
+- ○ RMC BFM Ads : https://www.rmcbfmads.fr/ · Altice Media : https://www.altice.media/ · Prisma Media Solutions : https://www.prismamediasolutions.com/
+
+### Royaume-Uni et Irlande
+- ✔ Channel 4 (presse, 4Sales) : https://www.channel4.com/press/news
+- ✔ ITV Media, études de cas : https://www.itvmedia.co.uk/case-studies
+- ✔ ITV Media, parrainage : https://www.itvmedia.co.uk/section/entertain/tv-sponsorship
+- ✔ ITV, équipe commerciale : https://careers.itv.com/teams/media-entertainment/commercial/sales-operations
+- ✔ Sky Media UK, études de cas : https://www.skymedia.co.uk/case-studies/
+- ✔ Disney Advertising UK : https://press.disney.co.uk/
+- ✔ Thinkbox (parrainage et contenus de marque) : https://www.thinkbox.tv/how-to-use-tv/sponsorship-and-content/
+- ○ Virgin Media Business · Bauer Media UK · Mediahuis Ireland (chercher « case studies »)
+
+### Allemagne, Autriche, Suisse
+- ✔ Ad Alliance (RTL) : https://www.ad-alliance.de/
+- ✔ Seven.One Media (via Presseportal) : https://www.presseportal.de/nr/42713
+- ○ Seven.One Media : https://www.sevenonemedia.de/ · Goldbach : https://www.goldbach.com/ · ARD MEDIA · ZDF Werbefernsehen : https://www.zdf-werbefernsehen.de/ · Admeira · Sky Media Germany
+
+### Benelux
+- ✔ Ads & Data (Belgique) : https://www.adsanddata.be/
+- ✔ Ster (Pays-Bas) : https://www.ster.nl/
+- ○ DPG Media Advertising (cas : chercher « DPG Media » + « The Masked Singer », « case ») · RMB (Belgique) · Talpa Media Solutions · Ad Alliance Netherlands · IP Luxembourg · Sanoma Media Netherlands
+
+### Italie, Espagne, Portugal
+- ✔ MFE Advertising (Publitalia '80, Publiespaña) : https://www.mfemediaforeurope.com/en/group/advertising/
+- ○ Atresmedia Publicidad (chercher « Atresmedia Publicidad casos ») · Rai Pubblicità · Sky Media Italy · NOS Publicidade
+
+### Pays nordiques
+- ○ Sanoma (Finlande) · MTV Oy · TV4 (Suède) · TV2 Norway · Viaplay Group — chercher « case », « branded », « sponsoring »
+
+### États-Unis et Canada
+- ✔ NBCUniversal : https://www.nbcuniversal.com/
+- ✔ Amazon Ads, communiqués : https://press.aboutamazon.com/
+- ✔ Bell Media (Canada) : https://www.bellmedia.ca/advertising-sales/
+- ○ Disney Advertising · Paramount Advertising · Warner Bros. Discovery Global Ads · Fox / Tubi · Netflix Ads · Roku · Samsung Ads · VIZIO · CBC/Radio-Canada · Corus
+
+### Asie-Pacifique et Amérique latine
+- ✔ Paramount Australie et Nouvelle-Zélande : https://www.paramountanz.com.au/
+- ✔ Nine for Brands (Australie) : https://www.nineforbrands.com.au/
+- ○ Seven West Media · CJ ENM · Fuji TV · TBS · Dentsu · Globo (annonceurs : projets spéciaux, merchandising) · Record · TelevisaUnivision
+
+### Réseau européen
+- ✔ egta (Creative Cases, bibliothèque de cas) : https://www.egta.com/
+
+## B. Presse professionnelle
+- France : ✔ CB News https://www.cbnews.fr/ · ✔ La Réclame https://lareclame.fr/ · ✔ The Media Leader France https://fr.themedialeader.com/ · ✔ Stratégies https://www.strategies.fr/ · ○ Ozap https://www.ozap.com/ · ○ Les Gens d'Internet
+- Royaume-Uni et Europe : ✔ Campaign https://www.campaignlive.com/ · ✔ The Drum https://www.thedrum.com/ · ✔ Advanced Television https://www.advanced-television.com/ · ✔ TVBEurope https://www.tvbeurope.com/ · ✔ Mediacat https://mediacat.uk/ · ✔ Marketing Week https://www.marketingweek.com/ · ✔ LBB https://lbbonline.com/
+- Allemagne : ✔ Horizont https://www.horizont.net/ · ✔ W&V https://www.wuv.de/
+- Espagne : ✔ Reason Why https://www.reasonwhy.es/ · ✔ Marketing Directo https://www.marketingdirecto.com/ · ✔ Señal News https://senalnews.com/
+- États-Unis : ✔ Adweek https://www.adweek.com/ · ✔ Mediapost https://www.mediapost.com/ · ✔ Marketing Dive https://www.marketingdive.com/ · ✔ Marketing Brew https://www.marketingbrew.com/ · ✔ ContentGrip https://www.contentgrip.com/ · ○ Ad Age · Digiday · Tubefilter https://www.tubefilter.com/
+- Australie : ✔ Mediaweek https://www.mediaweek.com.au/ · ✔ Mi-3 https://www.mi-3.com.au/ · ✔ B&T https://www.bandt.com.au/ · ✔ Adnews https://www.adnews.com.au/
+- Brésil : ✔ Meio & Mensagem https://www.meioemensagem.com.br/ · ✔ Propmark https://propmark.com.br/ · ✔ Marcas pelo Mundo https://marcaspelomundo.com.br/ · ○ Grandes Nomes da Propaganda https://grandesnomesdapropaganda.com.br/
+- Chine : ✔ Pedaily https://news.pedaily.cn/
+- Inde : ○ Social Samosa https://www.socialsamosa.com/ · ○ afaqs
+- Retail : ✔ A1 Retail Magazine https://www.a1retailmagazine.com/
+- Études et cas : ✔ WARC https://www.warc.com/en/case-studies (souvent payant : lire le résumé)
+
+## C. Palmarès et festivals
+- ✔ Cannes Lions (Entertainment, Brand Experience, Media, Creative Strategy) : https://www.canneslions.com/news
+- ✔ Eurobest : https://www.eurobest.com/news
+- ✔ Effie Awards, bibliothèque de cas : https://www.effie.org/cases · Effie Europe : https://eaca.eu/
+- ✔ Shots https://shots.net/ · Contagious https://www.contagious.com/ · Creative Review https://www.creativereview.co.uk/
+- Grand Prix Stratégies, Grand Prix des Régies de l'Année : via Stratégies, CB News, La Réclame
+- ○ D&AD https://www.dandad.org/ · Epica · Clio — palmarès de l'année en cours
+
+## D. YouTube, réseaux sociaux, créateurs (section 30)
+- ○ YouTube Culture & Trends · Think with Google · YouTube Originals
+- ○ TikTok for Business (études de cas) · Twitch Advertising (études de cas, ex. https://advertising.amazon.com/library/case-studies) · Meta Business (cas clients) · Snapchat for Business
+- ✔ Tubefilter, « Top 5 branded videos » : https://www.tubefilter.com/
+- ○ Agences et réseaux de créateurs : Webedia, Brut, Mediakeys, Reech, Kolsquare, Influence4You, Dentsu Creator
+- ○ Influencer Marketing Hub · Social Media Week · Paris Creator Week (via CB News)
+
+## E. Studios créatifs et adtech (seulement les nouveautés qui débouchent sur un format inspirant une OPS)
+○ Teads Studio · Innovid · Gameloft for Brands · Sublime / Azerion · Celtra · Flashtalking · Olyzon · Seedtag · Gadsme · PadSquad · Arcads · AdGreetz · Glance / InMobi
+
+## F. Jamais
+TF1, TF1 PUB, TF1+, TF1 Info, groupe TF1 : c'est notre maison.
