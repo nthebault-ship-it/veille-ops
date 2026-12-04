@@ -628,8 +628,8 @@ Constat : Sébastien veut aussi les OPS de YouTubeurs et de créateurs, et surto
 ## 31. LISTE COMPLÈTE DES SITES : ILS SE PARCOURENT TOUS, PAS SEULEMENT LES PRIORITAIRES (4 décembre 2026, demande de Nicolas) — PRIORITAIRE
 Nicolas craint que l'agent ne se limite aux sources prioritaires. Règle : à chaque passe 1, tu ouvres CHAQUE site de la liste ci-dessous, ligne par ligne, y compris ceux qui ne sont pas marqués ✔ (marqués ○ : l'adresse est à confirmer, cherche le site par son nom si elle ne répond pas). Tu ne sautes aucune ligne, même si les premières sources ont déjà donné beaucoup d'OPS. Dans le compte rendu, rubrique « Sources » : un tableau avec chaque site et son état (OPS trouvées / rien / illisible / adresse changée), et le nombre de sites ouverts sur le total. Ces sites s'ajoutent à ceux des sections 16 et 28 et à la section 30 pour YouTube et les réseaux sociaux.
 
-Légende : ✔ = adresse vue ou vérifiée · ○ = adresse officielle habituelle, à confirmer par l'agent (s'il ne répond pas : chercher le site par son nom et noter la bonne adresse dans le compte rendu).
-Règle : l'agent ouvre CHAQUE ligne, une par une, pas seulement les « prioritaires ». Il note dans le compte rendu ce qui a donné des OPS, ce qui n'a rien donné, ce qui était illisible.
+Légende : ✔ = adresse vue ou vérifiée · ◇ = adresse officielle probable (non vérifiée) : si elle ne s'ouvre pas, chercher le site par son nom et noter la bonne adresse dans le compte rendu.
+Règle : l'agent ouvre CHAQUE adresse, une par une, pas seulement les « prioritaires ». Il note dans le compte rendu ce qui a donné des OPS, ce qui n'a rien donné, ce qui était illisible.
 
 ## A. Régies TV et chaînes concurrentes (page « news », « press » ou « case studies »)
 
@@ -637,7 +637,8 @@ Règle : l'agent ouvre CHAQUE ligne, une par une, pas seulement les « prioritai
 - ✔ M6 Unlimited (M6 Publicité) : https://m6unlimited.fr/
 - ✔ France TV Publicité : https://www.francetvpub.fr/ (illisible en novembre : sinon presse pro)
 - ✔ CANAL+ Brand Solutions : https://www.canalplusbrandsolutions.fr
-- ○ RMC BFM Ads : https://www.rmcbfmads.fr/ · Altice Media : https://www.altice.media/ · Prisma Media Solutions : https://www.prismamediasolutions.com/
+- ✔ RMC BFM Ads (CMA Media) : https://www.alticemedia-adsconnect.fr
+- ◇ Prisma Media Solutions : https://www.prismamediasolutions.com/
 
 ### Royaume-Uni et Irlande
 - ✔ Channel 4 (presse, 4Sales) : https://www.channel4.com/press/news
@@ -647,69 +648,137 @@ Règle : l'agent ouvre CHAQUE ligne, une par une, pas seulement les « prioritai
 - ✔ Sky Media UK, études de cas : https://www.skymedia.co.uk/case-studies/
 - ✔ Disney Advertising UK : https://press.disney.co.uk/
 - ✔ Thinkbox (parrainage et contenus de marque) : https://www.thinkbox.tv/how-to-use-tv/sponsorship-and-content/
-- ○ Virgin Media Business · Bauer Media UK · Mediahuis Ireland (chercher « case studies »)
+- ◇ Virgin Media Business : https://www.virginmediabusiness.co.uk/
+- ◇ Bauer Media UK (advertising) : https://www.bauermediaadvertising.co.uk/
+- ◇ Mediahuis Ireland : https://www.mediahuis.ie/
 
 ### Allemagne, Autriche, Suisse
 - ✔ Ad Alliance (RTL) : https://www.ad-alliance.de/
 - ✔ Seven.One Media (via Presseportal) : https://www.presseportal.de/nr/42713
-- ○ Seven.One Media : https://www.sevenonemedia.de/ · Goldbach : https://www.goldbach.com/ · ARD MEDIA · ZDF Werbefernsehen : https://www.zdf-werbefernsehen.de/ · Admeira · Sky Media Germany
+- ◇ Seven.One Media : https://www.sevenonemedia.de/
+- ✔ Goldbach (Suisse, Autriche, Allemagne) : https://goldbach.com/en/
+- ◇ ARD MEDIA : https://www.ard-media.de/
+- ◇ ZDF Werbefernsehen : https://www.zdf-werbefernsehen.de/
+- ◇ Sky Media Allemagne : https://www.sky.de/werbung
 
 ### Benelux
 - ✔ Ads & Data (Belgique) : https://www.adsanddata.be/
 - ✔ Ster (Pays-Bas) : https://www.ster.nl/
-- ○ DPG Media Advertising (cas : chercher « DPG Media » + « The Masked Singer », « case ») · RMB (Belgique) · Talpa Media Solutions · Ad Alliance Netherlands · IP Luxembourg · Sanoma Media Netherlands
+- ◇ DPG Media Advertising : https://www.dpgmediaadvertising.be/
+- ◇ RMB (Belgique) : https://www.rmb.be/
+- ◇ Talpa Media Solutions : https://www.talpanetwork.com/
+- ◇ Ad Alliance Pays-Bas : https://www.adalliance.nl/
+- ◇ IP Luxembourg : https://www.ipluxembourg.lu/
+- ◇ Sanoma Media Pays-Bas : https://www.sanoma.com/
 
 ### Italie, Espagne, Portugal
 - ✔ MFE Advertising (Publitalia '80, Publiespaña) : https://www.mfemediaforeurope.com/en/group/advertising/
-- ○ Atresmedia Publicidad (chercher « Atresmedia Publicidad casos ») · Rai Pubblicità · Sky Media Italy · NOS Publicidade
+- ◇ Rai Pubblicità : https://www.raipubblicita.it/
+- ◇ Atresmedia Publicidad : https://www.atresmediapublicidad.es/
+- ◇ Sky Media Italie : https://media.sky.it/
+- ◇ NOS Publicidade (Portugal) : https://www.nospublicidade.pt/
 
 ### Pays nordiques
-- ○ Sanoma (Finlande) · MTV Oy · TV4 (Suède) · TV2 Norway · Viaplay Group — chercher « case », « branded », « sponsoring »
+- ✔ MTV Oy / MTV Spotti (Finlande) : https://www.mtvspotti.fi/en/advertising
+- ✔ Sanoma Media Finland : https://www.sanoma.com/en/what-we-do/media-finland/
+- ✔ TV4 (Suède) : https://commercial.tv4.se/en/annonsera-hos-tv4
+- ✔ Viaplay Group (Suède, Norvège, Danemark, Finlande) : https://commercial.viaplaygroup.com/advertise
+- ✔ TV 2 (Norvège) : https://annonsere.tv2.no/
+- ◇ TV 2 Danemark (TV 2 Reklame) : https://reklame.tv2.dk/
+- ◇ Discovery / Warner Bros. Discovery Nordics : https://adsales.wbd.com
 
 ### États-Unis et Canada
 - ✔ NBCUniversal : https://www.nbcuniversal.com/
 - ✔ Amazon Ads, communiqués : https://press.aboutamazon.com/
 - ✔ Bell Media (Canada) : https://www.bellmedia.ca/advertising-sales/
-- ○ Disney Advertising · Paramount Advertising · Warner Bros. Discovery Global Ads · Fox / Tubi · Netflix Ads · Roku · Samsung Ads · VIZIO · CBC/Radio-Canada · Corus
+- ✔ Disney Advertising : https://www.disneyadvertising.com/
+- ✔ Paramount Advertising : https://www.paramount.com/about/businesses/advertising
+- ✔ Warner Bros. Discovery Global Ads : https://adsales.wbd.com
+- ✔ Fox Advertising : https://www.foxadvertising.com/
+- ✔ Netflix (actualités publicité) : https://about.netflix.com/en/news
+- ✔ Corus Entertainment (Canada), publicité : https://www.corusent.com/advertising/
+- ✔ Corus Tempo (contenus de marque) : https://tempo.corusent.com
+- ✔ TelevisaUnivision (États-Unis) : https://corporate.televisaunivision.com/advertise/
+- ◇ Tubi : https://tubi.tv/
+- ◇ Roku Advertising : https://advertising.roku.com/
+- ◇ Samsung Ads : https://www.samsungads.com/
+- ◇ VIZIO Ads : https://www.vizio.com/en/advertising
+- ◇ CBC/Radio-Canada Media Solutions : https://cbc.radio-canada.ca/en/vision/advertising
 
 ### Asie-Pacifique et Amérique latine
 - ✔ Paramount Australie et Nouvelle-Zélande : https://www.paramountanz.com.au/
 - ✔ Nine for Brands (Australie) : https://www.nineforbrands.com.au/
-- ○ Seven West Media · CJ ENM · Fuji TV · TBS · Dentsu · Globo (annonceurs : projets spéciaux, merchandising) · Record · TelevisaUnivision
+- ✔ Seven West Media, publicité (Australie) : https://advertising.sevenwestmedia.com.au/
+- ✔ Seven West Media, communiqués : https://sevenwestmedia.com.au/
+- ✔ CJ ENM (Corée), actualités : https://cjnews.cj.net/
+- ✔ CJ ENM, salle de presse : https://newsroom.cj.net/
+- ◇ Fuji TV : https://www.fujitv.co.jp/
+- ◇ TBS : https://www.tbs.co.jp/
+- ◇ Dentsu : https://www.dentsu.co.jp/
+- ◇ Globo (annonceurs, projets spéciaux) : https://comercial.globo.com/
+- ◇ Record Ads (Brésil) : https://recordads.com.br/
+- ◇ Televisa (Mexique) : https://www.televisa.com/
 
 ### Réseau européen
 - ✔ egta (Creative Cases, bibliothèque de cas) : https://www.egta.com/
 
 ## B. Presse professionnelle
-- France : ✔ CB News https://www.cbnews.fr/ · ✔ La Réclame https://lareclame.fr/ · ✔ The Media Leader France https://fr.themedialeader.com/ · ✔ Stratégies https://www.strategies.fr/ · ○ Ozap https://www.ozap.com/ · ○ Les Gens d'Internet
-- Royaume-Uni et Europe : ✔ Campaign https://www.campaignlive.com/ · ✔ The Drum https://www.thedrum.com/ · ✔ Advanced Television https://www.advanced-television.com/ · ✔ TVBEurope https://www.tvbeurope.com/ · ✔ Mediacat https://mediacat.uk/ · ✔ Marketing Week https://www.marketingweek.com/ · ✔ LBB https://lbbonline.com/
-- Allemagne : ✔ Horizont https://www.horizont.net/ · ✔ W&V https://www.wuv.de/
-- Espagne : ✔ Reason Why https://www.reasonwhy.es/ · ✔ Marketing Directo https://www.marketingdirecto.com/ · ✔ Señal News https://senalnews.com/
-- États-Unis : ✔ Adweek https://www.adweek.com/ · ✔ Mediapost https://www.mediapost.com/ · ✔ Marketing Dive https://www.marketingdive.com/ · ✔ Marketing Brew https://www.marketingbrew.com/ · ✔ ContentGrip https://www.contentgrip.com/ · ○ Ad Age · Digiday · Tubefilter https://www.tubefilter.com/
-- Australie : ✔ Mediaweek https://www.mediaweek.com.au/ · ✔ Mi-3 https://www.mi-3.com.au/ · ✔ B&T https://www.bandt.com.au/ · ✔ Adnews https://www.adnews.com.au/
-- Brésil : ✔ Meio & Mensagem https://www.meioemensagem.com.br/ · ✔ Propmark https://propmark.com.br/ · ✔ Marcas pelo Mundo https://marcaspelomundo.com.br/ · ○ Grandes Nomes da Propaganda https://grandesnomesdapropaganda.com.br/
-- Chine : ✔ Pedaily https://news.pedaily.cn/
-- Inde : ○ Social Samosa https://www.socialsamosa.com/ · ○ afaqs
-- Retail : ✔ A1 Retail Magazine https://www.a1retailmagazine.com/
-- Études et cas : ✔ WARC https://www.warc.com/en/case-studies (souvent payant : lire le résumé)
+- France : ✔ https://www.cbnews.fr/ · ✔ https://lareclame.fr/ · ✔ https://fr.themedialeader.com/ · ✔ https://www.strategies.fr/ · ◇ https://www.ozap.com/ · ◇ https://www.lesgensdinternet.fr/
+- Royaume-Uni et Europe : ✔ https://www.campaignlive.com/ · ✔ https://www.thedrum.com/ · ✔ https://www.advanced-television.com/ · ✔ https://www.tvbeurope.com/ · ✔ https://mediacat.uk/ · ✔ https://www.marketingweek.com/ · ✔ https://lbbonline.com/
+- Allemagne : ✔ https://www.horizont.net/ · ✔ https://www.wuv.de/
+- Espagne : ✔ https://www.reasonwhy.es/ · ✔ https://www.marketingdirecto.com/ · ✔ https://senalnews.com/
+- États-Unis : ✔ https://www.adweek.com/ · ✔ https://www.mediapost.com/ · ✔ https://www.marketingdive.com/ · ✔ https://www.marketingbrew.com/ · ✔ https://www.contentgrip.com/ · ◇ https://adage.com/ · ◇ https://digiday.com/ · ✔ https://www.tubefilter.com/
+- Australie : ✔ https://www.mediaweek.com.au/ · ✔ https://www.mi-3.com.au/ · ✔ https://www.bandt.com.au/ · ✔ https://www.adnews.com.au/
+- Brésil : ✔ https://www.meioemensagem.com.br/ · ✔ https://propmark.com.br/ · ✔ https://marcaspelomundo.com.br/ · ◇ https://grandesnomesdapropaganda.com.br/
+- Chine : ✔ https://news.pedaily.cn/
+- Inde : ◇ https://www.socialsamosa.com/ · ◇ https://www.afaqs.com/
+- Retail : ✔ https://www.a1retailmagazine.com/
+- Études et cas : ✔ https://www.warc.com/en/case-studies (souvent payant : lire le résumé)
 
 ## C. Palmarès et festivals
 - ✔ Cannes Lions (Entertainment, Brand Experience, Media, Creative Strategy) : https://www.canneslions.com/news
 - ✔ Eurobest : https://www.eurobest.com/news
-- ✔ Effie Awards, bibliothèque de cas : https://www.effie.org/cases · Effie Europe : https://eaca.eu/
-- ✔ Shots https://shots.net/ · Contagious https://www.contagious.com/ · Creative Review https://www.creativereview.co.uk/
-- Grand Prix Stratégies, Grand Prix des Régies de l'Année : via Stratégies, CB News, La Réclame
-- ○ D&AD https://www.dandad.org/ · Epica · Clio — palmarès de l'année en cours
+- ✔ Effie Awards, bibliothèque de cas : https://www.effie.org/cases
+- ✔ Effie Europe : https://eaca.eu/
+- ✔ Shots : https://shots.net/
+- ✔ Contagious : https://www.contagious.com/
+- ✔ Creative Review : https://www.creativereview.co.uk/
+- ◇ D&AD : https://www.dandad.org/
+- ◇ Epica Awards : https://www.epica-awards.com/
+- ◇ Clio Awards : https://clios.com/
+- Grand Prix Stratégies et Grand Prix des Régies de l'Année : à lire via https://www.strategies.fr/, https://www.cbnews.fr/ et https://lareclame.fr/
 
 ## D. YouTube, réseaux sociaux, créateurs (section 30)
-- ○ YouTube Culture & Trends · Think with Google · YouTube Originals
-- ○ TikTok for Business (études de cas) · Twitch Advertising (études de cas, ex. https://advertising.amazon.com/library/case-studies) · Meta Business (cas clients) · Snapchat for Business
-- ✔ Tubefilter, « Top 5 branded videos » : https://www.tubefilter.com/
-- ○ Agences et réseaux de créateurs : Webedia, Brut, Mediakeys, Reech, Kolsquare, Influence4You, Dentsu Creator
-- ○ Influencer Marketing Hub · Social Media Week · Paris Creator Week (via CB News)
+- ✔ Think with Google / YouTube, tendances et culture : https://business.google.com/uk/think/search-and-video/2025-youtube-trends/
+- ✔ Think with Google, YouTube et créateurs : https://business.google.com/us/think/search-and-video/youtube-social-advertising/
+- ✔ Think with Google, YouTube et culture : https://business.google.com/ca-en/think/search-and-video/youtube-cultural-moments-for-brands/
+- ◇ YouTube Culture & Trends : https://www.youtube.com/trends/
+- ◇ YouTube Works (cas primés) : https://www.youtube.com/ads/youtubeworks/
+- ◇ TikTok for Business (études de cas) : https://www.tiktok.com/business/en/inspiration
+- ✔ Amazon Ads / Twitch (études de cas) : https://advertising.amazon.com/library/case-studies
+- ◇ Meta Business (cas clients) : https://www.facebook.com/business/success
+- ◇ Snapchat for Business : https://forbusiness.snapchat.com/inspiration
+- ◇ Webedia : https://www.webedia-group.com/
+- ◇ Brut : https://www.brut.media/
+- ◇ Mediakeys : https://www.mediakeys.com/
+- ◇ Reech : https://www.reech.com/
+- ◇ Kolsquare : https://www.kolsquare.com/
+- ◇ Influence4You : https://www.influence4you.com/
+- ◇ Influencer Marketing Hub : https://influencermarketinghub.com/
+- ◇ Social Media Week : https://socialmediaweek.org/
 
 ## E. Studios créatifs et adtech (seulement les nouveautés qui débouchent sur un format inspirant une OPS)
-○ Teads Studio · Innovid · Gameloft for Brands · Sublime / Azerion · Celtra · Flashtalking · Olyzon · Seedtag · Gadsme · PadSquad · Arcads · AdGreetz · Glance / InMobi
+- ◇ Teads : https://www.teads.com/
+- ◇ Innovid : https://www.innovid.com/
+- ◇ Gameloft for Brands : https://www.gameloft.com/advertising
+- ◇ Azerion / Sublime : https://www.azerion.com/
+- ◇ Celtra : https://www.celtra.com/
+- ◇ Flashtalking : https://www.flashtalking.com/
+- ◇ Olyzon : https://www.olyzon.com/
+- ◇ Seedtag : https://www.seedtag.com/
+- ◇ Gadsme : https://www.gadsme.com/
+- ◇ AdGreetz : https://www.adgreetz.com/
+- ◇ Glance : https://glance.com/
 
 ## F. Jamais
 TF1, TF1 PUB, TF1+, TF1 Info, groupe TF1 : c'est notre maison.
