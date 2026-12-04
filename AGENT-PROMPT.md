@@ -747,6 +747,7 @@ Règle : l'agent ouvre CHAQUE adresse, une par une, pas seulement les « priorit
 - ◇ Epica Awards : https://www.epica-awards.com/
 - ◇ Clio Awards : https://clios.com/
 - ◇ The Game Awards (partenariats de marques et jeux vidéo) : https://thegameawards.com/
+- ◇ Summer Game Fest (partenariats de marques et jeux vidéo) : https://www.summergamefest.com/
 - Grand Prix Stratégies et Grand Prix des Régies de l'Année : à lire via https://www.strategies.fr/, https://www.cbnews.fr/ et https://lareclame.fr/
 
 ## D. YouTube, réseaux sociaux, créateurs (section 30)
