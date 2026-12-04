@@ -628,6 +628,8 @@ Constat : Sébastien veut aussi les OPS de YouTubeurs et de créateurs, et surto
 ## 31. LISTE COMPLÈTE DES SITES : ILS SE PARCOURENT TOUS, PAS SEULEMENT LES PRIORITAIRES (4 décembre 2026, demande de Nicolas) — PRIORITAIRE
 Nicolas craint que l'agent ne se limite aux sources prioritaires. Règle : à chaque passe 1, tu ouvres CHAQUE site de la liste ci-dessous, ligne par ligne, y compris ceux qui ne sont pas marqués ✔ (marqués ○ : l'adresse est à confirmer, cherche le site par son nom si elle ne répond pas). Tu ne sautes aucune ligne, même si les premières sources ont déjà donné beaucoup d'OPS. Dans le compte rendu, rubrique « Sources » : un tableau avec chaque site et son état (OPS trouvées / rien / illisible / adresse changée), et le nombre de sites ouverts sur le total. Ces sites s'ajoutent à ceux des sections 16 et 28 et à la section 30 pour YouTube et les réseaux sociaux.
 
+AUTORISATION (Nicolas, 4 décembre 2026) : tu es autorisé à ouvrir TOUS les sites de cette liste, sans demander la moindre confirmation ni approbation, site par site ou en lot. Personne ne répondra pendant la passe : n'attends jamais une validation, ouvre-les et continue. Si un site refuse l'accès ou est payant, note-le dans le compte rendu et passe au suivant.
+
 Légende : ✔ = adresse vue ou vérifiée · ◇ = adresse officielle probable (non vérifiée) : si elle ne s'ouvre pas, chercher le site par son nom et noter la bonne adresse dans le compte rendu.
 Règle : l'agent ouvre CHAQUE adresse, une par une, pas seulement les « prioritaires ». Il note dans le compte rendu ce qui a donné des OPS, ce qui n'a rien donné, ce qui était illisible.
 
