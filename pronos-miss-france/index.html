@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronos Miss France 2027</title>
+<meta name="claude:search" content="Jeu de pronostics entre collègues pour l'élection Miss France 2027 : chacun choisit sa Miss France, sa 1ère et sa 2e dauphine parmi les 31 candidates. Après l'élection, les points sont calculés et un podium des meilleurs pronostiqueurs s'affiche. Habillage nuit violette et or, espace organisateur pour saisir le prono d'un collègue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;1,6..96,600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0626;--bg2:#160c3d;--card:#1d1250;--line:#3a2a7a;--ink:#f7f1ea;--mute:#b9b0dc;--gold:#f3c77c;--gold2:#c98a3c;--rose:#ff9f6b;--blue:#5f86e8;--ok:#8fe3b8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);color:var(--gold)}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+button,select,input,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:999px;padding:0 22px;border:1px solid var(--gold);background:linear-gradient(180deg,#f0d48d,var(--gold2));color:#1a1430;font-weight:800}
+button.ghost{background:transparent;color:var(--gold)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.demo{display:none;background:#3a2a0a;border-bottom:1px dashed var(--gold);color:var(--gold);padding:10px max(5vw,16px);font-size:13px;text-align:center}
+.demo.on{display:block}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:clamp(420px,46vw,560px);display:flex;align-items:center;background:radial-gradient(60% 80% at 80% 20%,#5a2f8a 0%,transparent 70%),radial-gradient(50% 60% at 95% 90%,#2a4fb0 0%,transparent 70%),#0b0626 url("bg.webp") 70% 50%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0626e6 0%,#0b0626b3 38%,#0b062600 70%),linear-gradient(0deg,#0b0626 0%,#0b062600 30%)}
+.hero .wrap{position:relative;width:100%}
+.hero .txt{max-width:560px}
+.logo{display:block;width:clamp(170px,22vw,240px);height:auto;margin:0 0 6px -6px;filter:drop-shadow(0 0 18px #f3c77c55)}
+.hero h1{font-size:clamp(38px,5.4vw,58px)}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero p{max-width:48ch;margin:16px 0 0}
+.count{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline}
+.count b{font-family:"Bodoni Moda",serif;font-size:clamp(28px,4vw,40px);color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 0 24px #f3a05a66}
+.count span{color:var(--mute)}
+.pill{display:inline-block;margin-top:18px;padding:6px 14px;border-radius:999px;border:1px solid #f3c77c55;background:#0b062699;backdrop-filter:blur(6px);font-size:14px}
+.tf1{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:var(--mute)}
+.tf1 b{background:#fff;color:#0b0626;border-radius:4px;padding:1px 6px;font-weight:800;letter-spacing:.02em}
+@media(max-width:700px){.hero{align-items:flex-end;padding-top:40px}.hero::before{background:linear-gradient(0deg,var(--bg) 40%,#0b062600 90%)}}
+</style>
+<div class="demo" id="demo">Mode aperçu : tout reste sur ce navigateur, les pronos affichés sont des exemples. Code organisateur pour tester : <b>demo</b>.</div>
+<header class="band hero">
+  <div class="wrap">
+    <div class="txt">
+      <img class="logo" src="logo.png" alt="" onerror="this.remove()">
+      <h1>Les pronos <em>Miss France</em> 2027</h1>
+      <p>Choisis ta Miss France, ta 1ère et ta 2e dauphine parmi les 31 candidates. Rendez-vous le samedi 12 décembre à 21h10 : les points tombent dès le sacre.</p>
+      <div class="count" id="count"><span>Chargement…</span></div>
+      <div class="pill" id="status">Connexion au tableau des pronos…</div>
+      <div><span class="tf1">En direct sur <b>TF1</b> et TF1+ depuis l'Arena Futuroscope</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#board{display:none;background:radial-gradient(80% 120% at 50% 0%,#3a2380 0%,var(--bg2) 60%);border-bottom:1px solid var(--line)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin:26px 0 8px}
+.step{text-align:center;border-radius:18px 18px 6px 6px;padding:18px 12px;border:1px solid var(--line);background:var(--card)}
+.step .rk{font-family:"Bodoni Moda",serif;font-size:40px;line-height:1}
+.step .nm{font-weight:800;margin-top:8px;overflow-wrap:anywhere}
+.step .pt{color:var(--mute);font-size:14px}
+.step.p1{min-height:220px;border-color:var(--gold);background:linear-gradient(180deg,#5a2f6e,var(--card));box-shadow:0 0 40px #f3a05a33}
+.step.p1 .rk{color:var(--gold);font-size:54px}
+.step.p2{min-height:180px}.step.p2 .rk{color:#d9dff5}
+.step.p3{min-height:150px}.step.p3 .rk{color:#e0a37a}
+.step.empty{opacity:.35}
+.winners{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.winners span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;background:#ffffff08}
+.winners b{color:var(--gold)}
+@media(max-width:600px){.podium{gap:8px}.step .rk{font-size:30px}.step.p1 .rk{font-size:40px}.step.p1{min-height:180px}.step.p2{min-height:150px}.step.p3{min-height:130px}}
+</style>
+<section class="band" id="board" aria-live="polite">
+  <div class="wrap">
+    <h2>Le podium des pronostiqueurs</h2>
+    <div class="winners" id="winners"></div>
+    <div class="podium" id="podium"></div>
+  </div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.card{background:linear-gradient(180deg,#24165c,var(--card));border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.form{display:grid;gap:16px;margin-top:18px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+label small{color:var(--mute);font-weight:400}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#120a33;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+select:disabled,input:disabled,textarea:disabled{opacity:.6}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.medal{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;color:#1a1430;margin-right:6px;vertical-align:-5px}
+.m1{background:var(--gold)}.m2{background:#d9dff5}.m3{background:#e0a37a}
+.msg{min-height:1.5em;font-size:14px}
+.msg.ok{color:var(--ok)}.msg.err{color:var(--rose)}
+.rules{display:grid;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.rules li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:10px}
+.rules b{color:var(--gold);white-space:nowrap}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+@media(max-width:420px){.row2{grid-template-columns:1fr}}
+</style>
+<section class="band" id="play">
+  <div class="wrap grid2">
+    <div class="card">
+      <h2 id="formTitle">Ton pronostic</h2>
+      <p class="mute small" id="formHint">Un prono par personne, modifiable jusqu'au samedi 12 décembre, 21h10. Tes choix restent secrets jusqu'à la fermeture.</p>
+      <form class="form" id="form" autocomplete="off">
+        <div class="row2">
+          <div><label for="fn">Prénom</label><input id="fn" maxlength="30" required></div>
+          <div><label for="ln">Nom</label><input id="ln" maxlength="30" required></div>
+        </div>
+        <div><label for="p_mf"><span class="medal m1">1</span>Miss France 2027</label><select id="p_mf" required></select></div>
+        <div><label for="p_d1"><span class="medal m2">2</span>1ère dauphine</label><select id="p_d1" required></select></div>
+        <div><label for="p_d2"><span class="medal m3">3</span>2e dauphine</label><select id="p_d2" required></select></div>
+        <div><label for="p_cm">Un petit mot <small>(facultatif, visible de tous)</small></label><textarea id="p_cm" maxlength="160" placeholder="Ex : je mise tout sur la Tahiti, elle a le charisme."></textarea></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <button type="submit" id="save">Enregistrer mon prono</button>
+          <span class="msg" id="msg" role="status"></span>
+        </div>
+      </form>
+    </div>
+    <aside class="card">
+      <h2>Le barème</h2>
+      <ul class="rules">
+        <li><span>Miss France trouvée</span><b>10 pts</b></li>
+        <li><span>1ère dauphine trouvée</span><b>6 pts</b></li>
+        <li><span>2e dauphine trouvée</span><b>4 pts</b></li>
+        <li><span>Candidate dans le top 3, mais à une autre place</span><b>+2 pts</b></li>
+      </ul>
+      <p class="mute small" style="margin-bottom:0">Score maximum : 20 points. À égalité, on départage au nombre de places exactes, puis à la Miss France trouvée ; sinon, ex æquo.</p>
+    </aside>
+  </div>
+</section>
+
+<style>
+#admin{display:none;padding-top:0}
+#admin .card{border-color:var(--gold);border-style:dashed}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+@media(max-width:700px){.row3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="admin">
+  <div class="wrap card">
+    <h2>Résultats officiels</h2>
+    <p class="mute small">Espace organisateur. Dès la publication, les points et le classement s'affichent pour tout le monde.</p>
+    <div class="row3">
+      <div><label for="r_mf"><span class="medal m1">1</span>Miss France</label><select id="r_mf"></select></div>
+      <div><label for="r_d1"><span class="medal m2">2</span>1ère dauphine</label><select id="r_d1"></select></div>
+      <div><label for="r_d2"><span class="medal m3">3</span>2e dauphine</label><select id="r_d2"></select></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px">
+      <button id="pub">Publier les résultats</button>
+      <button class="ghost" id="unpub">Retirer les résultats</button>
+      <span class="msg" id="amsg" role="status"></span>
+    </div>
+  </div>
+  <div class="wrap card" style="margin-top:20px">
+    <h2>Ajouter le prono d'un collègue</h2>
+    <p class="mute small">Pour quelqu'un qui préfère t'envoyer son prono par message : tu le saisis ici, il apparaît dans le classement comme les autres.</p>
+    <div class="row2" style="margin-top:16px">
+      <div><label for="m_fn">Prénom</label><input id="m_fn" maxlength="30"></div>
+      <div><label for="m_ln">Nom</label><input id="m_ln" maxlength="30"></div>
+    </div>
+    <div class="row3">
+      <div><label for="m_mf"><span class="medal m1">1</span>Miss France</label><select id="m_mf"></select></div>
+      <div><label for="m_d1"><span class="medal m2">2</span>1ère dauphine</label><select id="m_d1"></select></div>
+      <div><label for="m_d2"><span class="medal m3">3</span>2e dauphine</label><select id="m_d2"></select></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px">
+      <button id="madd">Ajouter ce prono</button>
+      <span class="msg" id="mmsg" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;margin-top:18px}
+.tbl th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td.num,.tbl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl tr.me td{background:#f2a7c314}
+.tbl .pts{font-family:"Bodoni Moda",serif;font-size:22px;color:var(--gold)}
+.tbl .cmt{display:block;color:var(--mute);font-size:13px;font-weight:400;margin-top:2px;overflow-wrap:anywhere}
+.tag{display:inline-block;margin-left:6px;font-size:12px;font-weight:800;padding:1px 7px;border-radius:999px}
+.tag.ex{background:var(--gold);color:#1a1430}.tag.bo{background:#6fa8ff33;color:#9fd0ff}
+.miss{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;display:inline-flex;gap:8px;align-items:center;min-height:36px}
+.chips span:has(.del){padding-right:6px}
+.del{min-height:32px;padding:0 10px;font-size:12px;background:transparent;border-color:var(--line);color:var(--mute)}
+.del.arm{border-color:var(--rose);color:var(--rose)}
+.empty{color:var(--mute);margin-top:14px}
+.mur{display:grid;gap:10px;margin-top:22px}
+.mur div{border-left:3px solid var(--gold2);padding:2px 0 2px 12px;overflow-wrap:anywhere}
+.mur b{color:var(--gold)}
+@media(max-width:640px){.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:6px 4px;background:var(--card)}.tbl td{border:0;padding:4px 10px;text-align:left!important}.tbl td[data-l]::before{content:attr(data-l) " · ";color:var(--mute);font-size:12px}}
+</style>
+<section class="band" id="list" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="listTitle">Les pronostiqueurs</h2>
+    <p class="mute small" id="listHint"></p>
+    <div id="listBody"><p class="empty">Chargement…</p></div>
+    <div class="mur" id="mur"></div>
+  </div>
+</section>
+
+<footer class="band mute small" style="padding-top:0"><div class="wrap">Élection Miss France 2027 : samedi 12 décembre 2026, 21h10, en direct sur TF1 et TF1+ depuis l'Arena Futuroscope. · <a href="#" id="orgLink" style="color:var(--mute)">Espace organisateur</a>
+<form id="orgForm" style="display:none;margin-top:12px;gap:10px;max-width:360px"><label for="orgCode">Code organisateur</label><div style="display:flex;gap:10px"><input id="orgCode" type="password" autocomplete="off"><button type="submit" class="ghost">Entrer</button></div><span class="msg" id="orgMsg" role="status"></span></form></div></footer>
+
+<script>
+{
+// ====== RÉGLAGE : colle ici l'adresse de ton application Google (finit par /exec). Vide = mode aperçu local.
+const API_URL = "https://script.google.com/macros/s/AKfycbxftg0VOKpzBNcGQB81da6u-MR3u8oSRhD-EKk4mdS4jnfy6_rUzpkDnLlETSbcZf6hYQ/exec";
+// ======================================================================================
+
+const C=[["alsace","Alsace","Chiara Blazevic"],["aquitaine","Aquitaine","Solène Videau"],["auvergne","Auvergne","Lina Berthelier"],["bourgogne","Bourgogne","Ilona Perrot"],["bretagne","Bretagne","Margot Ferré-Bernard"],["centre","Centre-Val de Loire","Justine Bourrelier"],["champagne","Champagne-Ardenne","Céline Leduc"],["corse","Corse","Satine Nomary"],["cotedazur","Côte d'Azur","May Haoues"],["franchecomte","Franche-Comté","Emma Ninot"],["guadeloupe","Guadeloupe","Julia Désirée"],["guyane","Guyane","Sandra Justine"],["iledefrance","Île-de-France","Camilla Alash"],["languedoc","Languedoc","Candice Gauch"],["limousin","Limousin","Élise Escuriol"],["lorraine","Lorraine","Léane Froment"],["martinique","Martinique","Maureen Lucea-Merlin"],["mayotte","Mayotte","Emma Saïd Issouf"],["midipyrenees","Midi-Pyrénées","Carla Rachaïl"],["nord","Nord-Pas-de-Calais","Shana Mendes"],["normandie","Normandie","Pauline Gourlez"],["nouvellecaledonie","Nouvelle-Calédonie","Lana Prost"],["paysdelaloire","Pays de la Loire","Maëlle Hamon"],["picardie","Picardie","Marie Villez"],["poitou","Poitou-Charentes","Mandy Goudal"],["provence","Provence","Ophélie Vitalbo"],["reunion","Réunion","Laëtitia Roguet"],["rhonealpes","Rhône-Alpes","Julia Grid-Costantino"],["roussillon","Roussillon","Juliette Gauthier"],["saintmartin","Saint-Martin et Saint-Barthélemy","Naïla Parotte"],["tahiti","Tahiti","Leia Diard"]];
+const CM=Object.fromEntries(C.map(c=>[c[0],c]));
+const LOCK=Date.UTC(2026,11,12,20,10); // samedi 12/12/2026, 21h10 heure de Paris
+const PTS={mf:10,d1:6,d2:4},BONUS=2,K=["mf","d1","d2"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lab=id=>CM[id]?("Miss "+CM[id][1]):"—";
+const full=id=>CM[id]?("Miss "+CM[id][1]+" · "+CM[id][2]):"—";
+const opts='<option value="">Choisir une candidate…</option>'+C.map(c=>`<option value="${c[0]}">Miss ${esc(c[1])} — ${esc(c[2])}</option>`).join("");
+for(const k of K){$("p_"+k).innerHTML=opts;$("r_"+k).innerHTML=opts;$("m_"+k).innerHTML=opts;}
+
+// ---- stockage local (jeton de l'appareil, code organisateur) avec repli mémoire
+const mem={};
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return mem["s"+k]??null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){mem["s"+k]=v}}};
+let TOKEN=ls.get("mfp-token");
+if(!TOKEN){TOKEN=(self.crypto&&crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36)+Math.random().toString(36).slice(2));ls.set("mfp-token",TOKEN)}
+
+// ---- aperçu local (sans Google Sheet) : mêmes règles que le serveur
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"");
+function mock(p){
+  let s=null;try{s=JSON.parse(ls.get("mfp-demo")||"null")}catch(e){}
+  if(!s){const t=Date.now();s={results:null,pronos:[
+    {id:"p-camilledurand",token:"x1",name:"Camille Durand",mf:"tahiti",d1:"auvergne",d2:"provence",comment:"Exemple : Tahiti, sans hésiter.",at:t-6e5},
+    {id:"p-thomasmartin",token:"x2",name:"Thomas Martin",mf:"auvergne",d1:"tahiti",d2:"corse",comment:"",at:t-5e5},
+    {id:"p-sarahlopez",token:"x3",name:"Sarah Lopez",mf:"provence",d1:"tahiti",d2:"auvergne",comment:"Exemple : la kiné va tout rafler.",at:t-4e5}]}}
+  const admin=p.code==="demo",locked=Date.now()>=LOCK,out=r=>{ls.set("mfp-demo",JSON.stringify(s));return r};
+  const valid=()=>{const v=K.map(k=>p[k]);return v.every(x=>CM[x])&&new Set(v).size===3};
+  if(p.action==="save"||p.action==="adminAdd"){
+    const adm=p.action==="adminAdd";
+    if(adm&&!admin)return{ok:false,error:"Code organisateur incorrect."};
+    if(!adm&&locked)return{ok:false,error:"Les pronos sont fermés."};
+    const first=String(p.first||"").trim(),last=String(p.last||"").trim();
+    if(!first||!last)return{ok:false,error:"Renseigne le prénom et le nom."};
+    if(!valid())return{ok:false,error:"Choisis trois candidates différentes."};
+    const id=(adm?"m-":"p-")+norm(first+last),old=s.pronos.find(x=>x.id===id||x.id==="p-"+norm(first+last)||x.id==="m-"+norm(first+last));
+    if(old&&!adm&&old.token!==TOKEN)return{ok:false,error:"Ce nom a déjà un prono. Si c'est toi, utilise l'appareil de ta première saisie."};
+    s.pronos=s.pronos.filter(x=>x!==old);
+    s.pronos.push({id:old?old.id:id,token:adm?"":TOKEN,name:first+" "+last,mf:p.mf,d1:p.d1,d2:p.d2,comment:adm?"":String(p.comment||"").slice(0,160),at:Date.now()});
+    return out({ok:true});
+  }
+  if(p.action==="adminDelete"){if(!admin)return{ok:false,error:"Code incorrect."};s.pronos=s.pronos.filter(x=>x.id!==p.id);return out({ok:true})}
+  if(p.action==="adminResults"){if(!admin)return{ok:false,error:"Code incorrect."};if(!valid())return{ok:false,error:"Trois candidates différentes."};s.results={mf:p.mf,d1:p.d1,d2:p.d2};return out({ok:true})}
+  if(p.action==="adminUnpublish"){if(!admin)return{ok:false,error:"Code incorrect."};s.results=null;return out({ok:true})}
+  const rev=locked||!!s.results;
+  return {ok:true,admin,results:s.results,pronos:s.pronos.map(x=>{const o={id:x.id,name:x.name,comment:x.comment,at:x.at,mine:x.token===TOKEN};if(rev||o.mine){o.mf=x.mf;o.d1=x.d1;o.d2=x.d2}return o})};
+}
+async function call(p){
+  p.token=TOKEN;const code=ss.get("mfp-code");if(code)p.code=code;
+  if(!API_URL)return mock(p);
+  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)});
+  if(!r.ok)throw new Error("net");
+  return await r.json();
+}
+
+let me=null,owner=false,pronos=[],results=null,loaded=false,dirty=false,armed=null,busy=false;
+const locked=()=>Date.now()>=LOCK;
+
+function score(p){
+  if(!results||!p.mf)return null;
+  const top=K.map(k=>results[k]);let pts=0,exact=0,mfOk=false;const marks={};
+  for(const k of K){
+    if(p[k]&&p[k]===results[k]){pts+=PTS[k];exact++;marks[k]="ex";if(k==="mf")mfOk=true}
+    else if(p[k]&&top.includes(p[k])){pts+=BONUS;marks[k]="bo"}
+    else marks[k]="no";
+  }
+  return {pts,exact,mfOk,marks};
+}
+function ranked(){
+  const rows=pronos.filter(p=>p.mf).map(p=>({...p,s:score(p)}));
+  rows.sort((a,b)=>b.s.pts-a.s.pts||b.s.exact-a.s.exact||(b.s.mfOk-a.s.mfOk)||String(a.name).localeCompare(String(b.name),"fr"));
+  let prev=null,rk=0;
+  rows.forEach((r,i)=>{const key=r.s.pts+"|"+r.s.exact+"|"+r.s.mfOk;if(key!==prev){rk=i+1;prev=key}r.rank=rk});
+  return rows;
+}
+
+function tick(){
+  const el=$("count"),d=LOCK-Date.now();
+  if(results){el.innerHTML=`<span>Miss France 2027 :</span><b>${esc(lab(results.mf))}</b>`;return}
+  if(d<=0){el.innerHTML=`<b>Pronos fermés</b><span>place au show !</span>`;return}
+  const j=Math.floor(d/864e5),h=Math.floor(d%864e5/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);
+  const p=n=>String(n).padStart(2,"0");
+  el.innerHTML=`<span>Fermeture des pronos dans</span><b>${j} j ${p(h)} h ${p(m)} min ${p(s)} s</b>`;
+}
+let wasLocked=locked();
+setInterval(()=>{tick();if(locked()!==wasLocked){wasLocked=locked();refresh()}},1000);tick();
+
+function setMsg(id,t,cls){const e=$(id);e.textContent=t;e.className="msg "+(cls||"")}
+
+function renderForm(){
+  const mine=pronos.find(p=>p.mine);
+  const off=!loaded||locked();
+  for(const el of $("form").querySelectorAll("input,select,textarea,button"))el.disabled=off;
+  if(mine&&!dirty){const parts=String(mine.name).split(" ");$("fn").value=mine.first||parts[0]||"";$("ln").value=mine.last||parts.slice(1).join(" ")||"";for(const k of K)$("p_"+k).value=mine[k]||"";$("p_cm").value=mine.comment||""}
+  $("save").textContent=mine?"Mettre à jour mon prono":"Enregistrer mon prono";
+  if(locked()){$("formTitle").textContent=mine?"Ton prono est verrouillé":"Les pronos sont fermés";$("formHint").textContent=mine?"Bonne chance ! Ton choix est figé depuis samedi 21h10.":"La fermeture a eu lieu samedi 12 décembre à 21h10."}
+  else if(mine){$("formHint").textContent="Ton prono est bien enregistré. Tu peux le modifier jusqu'au samedi 12 décembre, 21h10."}
+}
+
+function renderList(){
+  const body=$("listBody");
+  if(!loaded)return;
+  const mur=$("mur");
+  const withC=pronos.filter(p=>p.comment).sort((a,b)=>b.at-a.at);
+  mur.innerHTML=withC.length?'<h2 style="font-size:22px">Les petits mots</h2>'+withC.slice(0,40).map(p=>`<div><b>${esc(p.name)}</b> · ${esc(p.comment)}</div>`).join(""):"";
+  if(!pronos.length){$("listHint").textContent="";body.innerHTML='<p class="empty">Personne n\'a encore pronostiqué. Lance-toi en premier !</p>';return}
+  const n=pronos.length;
+  if(!locked()&&!results){
+    $("listTitle").textContent="Les pronostiqueurs";
+    $("listHint").textContent=`${n} participant${n>1?"s":""}. Les choix de chacun restent masqués jusqu'à la fermeture, samedi 21h10.`;
+    body.innerHTML='<div class="chips">'+pronos.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr")).map(p=>`<span>${esc(p.name)}${owner?delBtn(p.id):""}</span>`).join("")+"</div>";
+    return;
+  }
+  const rows=results?ranked():pronos.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));
+  $("listTitle").textContent=results?"Le classement complet":"Tous les pronos";
+  $("listHint").textContent=results?`${n} participant${n>1?"s":""}. Places exactes en or, bonus top 3 en bleu.`:`${n} participant${n>1?"s":""}. Les points seront calculés dès la publication des résultats.`;
+  const cell=(r,k)=>{const m=r.s?r.s.marks[k]:null;const t=esc(lab(r[k]));
+    if(m==="ex")return `${t}<span class="tag ex">+${PTS[k]}</span>`;if(m==="bo")return `${t}<span class="tag bo">+${BONUS}</span>`;
+    return m==="no"?`<span class="miss">${t}</span>`:t};
+  body.innerHTML=`<table class="tbl"><thead><tr>${results?'<th class="num">Rang</th>':""}<th>Participant</th><th>Miss France</th><th>1ère dauphine</th><th>2e dauphine</th>${results?'<th class="num">Points</th>':""}${owner?"<th></th>":""}</tr></thead><tbody>`+
+    rows.map(r=>`<tr class="${r.mine?"me":""}">${results?`<td class="num" data-l="Rang">${r.rank}</td>`:""}<td><b>${esc(r.name)}</b></td><td data-l="Miss France">${cell(r,"mf")}</td><td data-l="1ère dauphine">${cell(r,"d1")}</td><td data-l="2e dauphine">${cell(r,"d2")}</td>${results?`<td class="num" data-l="Points"><span class="pts">${r.s.pts}</span></td>`:""}${owner?`<td>${delBtn(r.id)}</td>`:""}</tr>`).join("")+"</tbody></table>";
+}
+const delBtn=id=>`<button class="del${armed===id?" arm":""}" data-del="${esc(id)}">${armed===id?"Confirmer ?":"Retirer"}</button>`;
+
+function renderBoard(){
+  const b=$("board");
+  if(!results){b.style.display="none";return}
+  b.style.display="block";
+  $("winners").innerHTML=K.map((k,i)=>`<span>${["Miss France","1ère dauphine","2e dauphine"][i]} : <b>${esc(full(results[k]))}</b></span>`).join("");
+  const r=ranked();
+  if(!r.length){$("podium").innerHTML='<p class="empty">Aucun prono enregistré.</p>';return}
+  const slots=[];let i=0;while(slots.length<3&&i<r.length){const grp=r.filter(x=>x.rank===r[i].rank);slots.push({rank:r[i].rank,names:grp.map(g=>g.name),pts:grp[0].s.pts});i+=grp.length}
+  const step=(o,cls)=>o?`<div class="step ${cls}"><div class="rk">${o.rank}<sup>${o.rank===1?"er":"e"}</sup></div><div class="nm">${o.names.map(esc).join(" · ")}</div><div class="pt">${o.pts} pts</div></div>`:`<div class="step ${cls} empty"><div class="rk">—</div></div>`;
+  $("podium").innerHTML=step(slots[1],"p2")+step(slots[0],"p1")+step(slots[2],"p3");
+}
+
+function renderAdmin(){
+  $("admin").style.display=owner?"block":"none";
+  if(!owner)return;
+  if(results&&!$("admin").dataset.init){for(const k of K)$("r_"+k).value=results[k]||"";$("admin").dataset.init=1}
+  $("unpub").style.display=results?"inline-block":"none";
+}
+function renderStatus(){
+  const s=$("status");
+  if(!loaded){s.textContent="Connexion au tableau des pronos…";return}
+  const n=pronos.length;
+  s.textContent=results?"Résultats publiés : découvre le classement !":`${n} prono${n>1?"s":""} enregistré${n>1?"s":""}`;
+}
+function render(){renderStatus();renderForm();renderBoard();renderAdmin();renderList();tick()}
+
+async function refresh(){
+  if(busy)return;
+  try{
+    const r=await call({action:"state"});
+    if(!r||!r.ok)throw new Error("state");
+    pronos=r.pronos||[];results=r.results||null;owner=!!r.admin;loaded=true;
+    if(armed&&!pronos.some(p=>p.id===armed))armed=null;
+    render();
+  }catch(e){
+    if(!loaded)$("status").textContent="Connexion impossible, nouvel essai dans quelques secondes…";
+  }
+}
+
+async function act(payload,msgId,okText,done){
+  busy=true;
+  try{
+    const r=await call(payload);
+    if(r&&r.ok){setMsg(msgId,okText,"ok");if(done)done()}
+    else setMsg(msgId,(r&&r.error)||"Action refusée.","err");
+  }catch(e){setMsg(msgId,"Connexion impossible, réessaie.","err")}
+  busy=false;await refresh();
+}
+
+$("form").addEventListener("input",()=>{dirty=true});
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(locked()){setMsg("msg","Les pronos sont fermés.","err");return}
+  const first=$("fn").value.trim(),last=$("ln").value.trim(),v=Object.fromEntries(K.map(k=>[k,$("p_"+k).value]));
+  if(!first||!last){setMsg("msg","Renseigne ton prénom et ton nom.","err");return}
+  if(K.some(k=>!v[k])){setMsg("msg","Choisis une candidate pour chaque place.","err");return}
+  if(new Set(K.map(k=>v[k])).size<3){setMsg("msg","Une même candidate ne peut pas occuper deux places.","err");return}
+  $("save").disabled=true;setMsg("msg","Enregistrement…");
+  await act({action:"save",first,last,...v,comment:$("p_cm").value.trim()},"msg","Prono enregistré !",()=>{dirty=false});
+  $("save").disabled=locked();
+});
+$("pub").addEventListener("click",()=>{
+  const v=Object.fromEntries(K.map(k=>[k,$("r_"+k).value]));
+  if(K.some(k=>!v[k])){setMsg("amsg","Choisis les trois candidates.","err");return}
+  if(new Set(K.map(k=>v[k])).size<3){setMsg("amsg","Trois candidates différentes, s'il te plaît.","err");return}
+  act({action:"adminResults",...v},"amsg","Résultats publiés.");
+});
+$("unpub").addEventListener("click",()=>act({action:"adminUnpublish"},"amsg","Résultats retirés.",()=>{delete $("admin").dataset.init}));
+$("madd").addEventListener("click",()=>{
+  const first=$("m_fn").value.trim(),last=$("m_ln").value.trim(),v=Object.fromEntries(K.map(k=>[k,$("m_"+k).value]));
+  if(!first||!last){setMsg("mmsg","Renseigne le prénom et le nom.","err");return}
+  if(K.some(k=>!v[k])){setMsg("mmsg","Choisis une candidate pour chaque place.","err");return}
+  if(new Set(K.map(k=>v[k])).size<3){setMsg("mmsg","Trois candidates différentes, s'il te plaît.","err");return}
+  act({action:"adminAdd",first,last,...v},"mmsg","Prono de "+first+" "+last+" ajouté.",()=>{for(const f of ["m_fn","m_ln",...K.map(k=>"m_"+k)])$(f).value=""});
+});
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-del]");if(!b||!owner)return;
+  const id=b.dataset.del;
+  if(armed!==id){armed=id;renderList();setTimeout(()=>{if(armed===id){armed=null;renderList()}},4000);return}
+  armed=null;busy=true;try{await call({action:"adminDelete",id})}catch(err){}busy=false;refresh();
+});
+$("orgLink").addEventListener("click",e=>{e.preventDefault();const f=$("orgForm");f.style.display=f.style.display==="none"?"block":"none";if(f.style.display==="block")$("orgCode").focus()});
+$("orgForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  ss.set("mfp-code",$("orgCode").value.trim());
+  await refresh();
+  if(owner){$("orgMsg").textContent="Espace organisateur ouvert.";$("orgMsg").className="msg ok";$("orgForm").style.display="none";$("admin").scrollIntoView({behavior:"smooth"})}
+  else{ss.set("mfp-code",null);$("orgMsg").textContent="Code incorrect.";$("orgMsg").className="msg err"}
+});
+
+if(!API_URL)$("demo").classList.add("on");
+render();refresh();
+setInterval(()=>{if(!document.hidden)refresh()},8000);
+}
+</script>
+</body>
+</html>
