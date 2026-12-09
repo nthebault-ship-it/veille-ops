@@ -109,7 +109,7 @@ select:disabled,input:disabled,textarea:disabled{opacity:.6}
   <div class="wrap grid2">
     <div class="card">
       <h2 id="formTitle">Ton pronostic</h2>
-      <p class="mute small" id="formHint">Un prono par personne, modifiable jusqu'au samedi 12 décembre, 21h10. Tes choix restent secrets jusqu'à la fermeture.</p>
+      <p class="mute small" id="formHint">Un prono par personne, modifiable jusqu'au samedi 12 décembre, 21h10.</p>
       <form class="form" id="form" autocomplete="off">
         <div class="row2">
           <div><label for="fn">Prénom</label><input id="fn" maxlength="30" required></div>
@@ -135,6 +135,30 @@ select:disabled,input:disabled,textarea:disabled{opacity:.6}
       </ul>
       <p class="mute small" style="margin-bottom:0">Score maximum : 20 points. À égalité, on départage au nombre de places exactes, puis à la Miss France trouvée ; sinon, ex æquo.</p>
     </aside>
+  </div>
+</section>
+
+<style>
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:18px}
+.cv{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
+.cv:hover{transform:translateY(-2px);border-color:var(--gold)}
+.cv.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 26px #f3a05a44}
+.cv.off{cursor:default}.cv.off:hover{transform:none}
+.ph{aspect-ratio:3/4;background:radial-gradient(90% 70% at 50% 30%,#4a2c8f,#160c3d);display:grid;place-items:center;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.ph .ini{font-family:"Bodoni Moda",serif;font-size:34px;color:var(--gold);opacity:.85}
+.ph .medal{position:absolute;top:8px;left:8px;width:30px;height:30px;font-size:15px;margin:0;box-shadow:0 2px 10px #0008}
+.cap{padding:10px 12px 12px}
+.cap b{display:block;font-size:14px;line-height:1.25}
+.cap span{display:block;font-size:13px;color:var(--mute)}
+.cap em{font-style:normal;font-size:12px;color:var(--gold);display:block;margin-top:4px}
+@media(max-width:600px){.cgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}.cap{padding:8px}.cap b{font-size:13px}.ph .ini{font-size:26px}}
+</style>
+<section class="band" id="cands" style="padding-top:0">
+  <div class="wrap">
+    <h2>Les 31 candidates</h2>
+    <p class="mute small" id="candHint">Touche une vignette pour l'ajouter à ton prono : d'abord ta Miss France, puis ta 1ère et ta 2e dauphine. Touche-la à nouveau pour la retirer.</p>
+    <div class="cgrid" id="cgrid"></div>
   </div>
 </section>
 
@@ -198,14 +222,16 @@ select:disabled,input:disabled,textarea:disabled{opacity:.6}
 .mur{display:grid;gap:10px;margin-top:22px}
 .mur div{border-left:3px solid var(--gold2);padding:2px 0 2px 12px;overflow-wrap:anywhere}
 .mur b{color:var(--gold)}
-@media(max-width:640px){.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}.tbl tr{border:1px solid var(--line);border-radius:14px;margin-top:12px;padding:6px 4px;background:var(--card)}.tbl td{border:0;padding:4px 10px;text-align:left!important}.tbl td[data-l]::before{content:attr(data-l) " · ";color:var(--mute);font-size:12px}}
+.pk{display:inline-flex;align-items:center;gap:8px}
+.av{width:30px;height:30px;border-radius:50%;object-fit:cover;object-position:50% 15%;display:inline-grid;place-items:center;background:#3a2380;color:var(--gold);font-size:11px;font-weight:800;flex:none;border:1px solid var(--line)}
+.winners .av{width:24px;height:24px;vertical-align:middle;margin-right:4px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:4px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:left;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:13px;padding-top:5px}.stack td:empty{display:none}.tbl td.num{text-align:left}}
 </style>
 <section class="band" id="list" style="padding-top:0">
   <div class="wrap">
     <h2 id="listTitle">Les pronostiqueurs</h2>
     <p class="mute small" id="listHint"></p>
     <div id="listBody"><p class="empty">Chargement…</p></div>
-    <div class="mur" id="mur"></div>
   </div>
 </section>
 
@@ -262,8 +288,7 @@ function mock(p){
   if(p.action==="adminDelete"){if(!admin)return{ok:false,error:"Code incorrect."};s.pronos=s.pronos.filter(x=>x.id!==p.id);return out({ok:true})}
   if(p.action==="adminResults"){if(!admin)return{ok:false,error:"Code incorrect."};if(!valid())return{ok:false,error:"Trois candidates différentes."};s.results={mf:p.mf,d1:p.d1,d2:p.d2};return out({ok:true})}
   if(p.action==="adminUnpublish"){if(!admin)return{ok:false,error:"Code incorrect."};s.results=null;return out({ok:true})}
-  const rev=locked||!!s.results;
-  return {ok:true,admin,results:s.results,pronos:s.pronos.map(x=>{const o={id:x.id,name:x.name,comment:x.comment,at:x.at,mine:x.token===TOKEN};if(rev||o.mine){o.mf=x.mf;o.d1=x.d1;o.d2=x.d2}return o})};
+  return {ok:true,admin,results:s.results,pronos:s.pronos.map(x=>({id:x.id,name:x.name,comment:x.comment,at:x.at,mine:x.token===TOKEN,mf:x.mf,d1:x.d1,d2:x.d2}))};
 }
 async function call(p){
   p.token=TOKEN;const code=ss.get("mfp-code");if(code)p.code=code;
@@ -275,6 +300,11 @@ async function call(p){
 
 let me=null,owner=false,pronos=[],results=null,loaded=false,dirty=false,armed=null,busy=false;
 const locked=()=>Date.now()>=LOCK;
+// Photos des candidates : dépose un fichier photos/<id>.jpg dans le dossier de la page, puis ajoute son id ici (ex : "tahiti").
+const PHOTO_IDS=new Set([]);
+const ini=id=>CM[id]?CM[id][2].split(/[\s-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join(""):"";
+const purl=id=>PHOTO_IDS.has(id)?"photos/"+id+".jpg":"";
+const av=id=>{if(!CM[id])return "";const u=purl(id);return u?`<img class="av" src="${esc(u)}" alt="" loading="lazy">`:`<span class="av">${esc(ini(id))}</span>`};
 
 function score(p){
   if(!results||!p.mf)return null;
@@ -320,25 +350,18 @@ function renderForm(){
 function renderList(){
   const body=$("listBody");
   if(!loaded)return;
-  const mur=$("mur");
-  const withC=pronos.filter(p=>p.comment).sort((a,b)=>b.at-a.at);
-  mur.innerHTML=withC.length?'<h2 style="font-size:22px">Les petits mots</h2>'+withC.slice(0,40).map(p=>`<div><b>${esc(p.name)}</b> · ${esc(p.comment)}</div>`).join(""):"";
   if(!pronos.length){$("listHint").textContent="";body.innerHTML='<p class="empty">Personne n\'a encore pronostiqué. Lance-toi en premier !</p>';return}
   const n=pronos.length;
-  if(!locked()&&!results){
-    $("listTitle").textContent="Les pronostiqueurs";
-    $("listHint").textContent=`${n} participant${n>1?"s":""}. Les choix de chacun restent masqués jusqu'à la fermeture, samedi 21h10.`;
-    body.innerHTML='<div class="chips">'+pronos.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr")).map(p=>`<span>${esc(p.name)}${owner?delBtn(p.id):""}</span>`).join("")+"</div>";
-    return;
-  }
   const rows=results?ranked():pronos.slice().sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));
-  $("listTitle").textContent=results?"Le classement complet":"Tous les pronos";
+  $("listTitle").textContent=results?"Le classement complet":"Le récap des pronos";
   $("listHint").textContent=results?`${n} participant${n>1?"s":""}. Places exactes en or, bonus top 3 en bleu.`:`${n} participant${n>1?"s":""}. Les points seront calculés dès la publication des résultats.`;
-  const cell=(r,k)=>{const m=r.s?r.s.marks[k]:null;const t=esc(lab(r[k]));
+  const cell=(r,k)=>{const m=r.s?r.s.marks[k]:null;const t=`<span class="pk">${av(r[k])}<span>${esc(lab(r[k]))}</span></span>`;
     if(m==="ex")return `${t}<span class="tag ex">+${PTS[k]}</span>`;if(m==="bo")return `${t}<span class="tag bo">+${BONUS}</span>`;
     return m==="no"?`<span class="miss">${t}</span>`:t};
-  body.innerHTML=`<table class="tbl"><thead><tr>${results?'<th class="num">Rang</th>':""}<th>Participant</th><th>Miss France</th><th>1ère dauphine</th><th>2e dauphine</th>${results?'<th class="num">Points</th>':""}${owner?"<th></th>":""}</tr></thead><tbody>`+
-    rows.map(r=>`<tr class="${r.mine?"me":""}">${results?`<td class="num" data-l="Rang">${r.rank}</td>`:""}<td><b>${esc(r.name)}</b></td><td data-l="Miss France">${cell(r,"mf")}</td><td data-l="1ère dauphine">${cell(r,"d1")}</td><td data-l="2e dauphine">${cell(r,"d2")}</td>${results?`<td class="num" data-l="Points"><span class="pts">${r.s.pts}</span></td>`:""}${owner?`<td>${delBtn(r.id)}</td>`:""}</tr>`).join("")+"</tbody></table>";
+  body.innerHTML=`<table class="tbl stack"><thead><tr>${results?'<th class="num">Rang</th>':""}<th>Participant</th><th>Miss France</th><th>1ère dauphine</th><th>2e dauphine</th>${results?'<th class="num">Points</th>':""}${owner?"<th></th>":""}</tr></thead><tbody>`+
+    rows.map(r=>`<tr class="${r.mine?"me":""}">${results?`<td class="num">${r.rank}</td>`:""}<td><b>${esc(r.name)}</b>${r.comment?`<span class="cmt">${esc(r.comment)}</span>`:""}</td><td>${cell(r,"mf")}</td><td>${cell(r,"d1")}</td><td>${cell(r,"d2")}</td>${results?`<td class="num"><span class="pts">${r.s.pts}</span></td>`:""}${owner?`<td>${delBtn(r.id)}</td>`:""}</tr>`).join("")+"</tbody></table>";
+  const t=body.querySelector("table"),hd=[...t.rows[0].cells].map(c=>c.textContent);
+  for(const tr of t.tBodies[0].rows)[...tr.cells].forEach((c,i)=>{c.dataset.l=hd[i]||""});
 }
 const delBtn=id=>`<button class="del${armed===id?" arm":""}" data-del="${esc(id)}">${armed===id?"Confirmer ?":"Retirer"}</button>`;
 
@@ -346,7 +369,7 @@ function renderBoard(){
   const b=$("board");
   if(!results){b.style.display="none";return}
   b.style.display="block";
-  $("winners").innerHTML=K.map((k,i)=>`<span>${["Miss France","1ère dauphine","2e dauphine"][i]} : <b>${esc(full(results[k]))}</b></span>`).join("");
+  $("winners").innerHTML=K.map((k,i)=>`<span>${["Miss France","1ère dauphine","2e dauphine"][i]} : ${av(results[k])}<b>${esc(full(results[k]))}</b></span>`).join("");
   const r=ranked();
   if(!r.length){$("podium").innerHTML='<p class="empty">Aucun prono enregistré.</p>';return}
   const slots=[];let i=0;while(slots.length<3&&i<r.length){const grp=r.filter(x=>x.rank===r[i].rank);slots.push({rank:r[i].rank,names:grp.map(g=>g.name),pts:grp[0].s.pts});i+=grp.length}
@@ -366,7 +389,7 @@ function renderStatus(){
   const n=pronos.length;
   s.textContent=results?"Résultats publiés : découvre le classement !":`${n} prono${n>1?"s":""} enregistré${n>1?"s":""}`;
 }
-function render(){renderStatus();renderForm();renderBoard();renderAdmin();renderList();tick()}
+function render(){renderStatus();renderForm();renderBoard();renderAdmin();renderGrid();renderList();tick()}
 
 async function refresh(){
   if(busy)return;
@@ -391,7 +414,28 @@ async function act(payload,msgId,okText,done){
   busy=false;await refresh();
 }
 
-$("form").addEventListener("input",()=>{dirty=true});
+$("form").addEventListener("input",()=>{dirty=true;renderGrid()});
+function renderGrid(){
+  const off=!loaded||locked();
+  const sel=Object.fromEntries(K.map((k,i)=>[$("p_"+k).value,i+1]));
+  const cnt={};for(const p of pronos)for(const k of K){if(!CM[p[k]])continue;const c=cnt[p[k]]||(cnt[p[k]]={all:0,mf:0});c.all++;if(k==="mf")c.mf++}
+  $("candHint").textContent=locked()?"Les pronos sont fermés. Le nombre sous chaque vignette indique combien de pronostiqueurs l'ont choisie.":"Touche une vignette pour l'ajouter à ton prono : d'abord ta Miss France, puis ta 1ère et ta 2e dauphine. Touche-la à nouveau pour la retirer.";
+  $("cgrid").innerHTML=C.map(([id,reg,nm])=>{const u=purl(id),s=sel[id],c=cnt[id];
+    return `<div class="cv${s?" sel":""}${off?" off":""}" data-c="${id}" ${off?"":'role="button" tabindex="0"'} aria-label="Miss ${esc(reg)}, ${esc(nm)}${s?", place "+s:""}">
+      <div class="ph">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:`<span class="ini">${esc(ini(id))}</span>`}${s?`<span class="medal m${s}">${s}</span>`:""}</div>
+      <div class="cap"><b>Miss ${esc(reg)}</b><span>${esc(nm)}</span>${c?`<em>${c.all} prono${c.all>1?"s":""}${c.mf?` · ${c.mf} en Miss France`:""}</em>`:""}</div>
+    </div>`}).join("");
+}
+function pick(id){
+  if(!loaded||locked()||!CM[id])return;
+  const cur=K.find(k=>$("p_"+k).value===id);
+  if(cur){$("p_"+cur).value=""}
+  else{const free=K.find(k=>!$("p_"+k).value);if(!free){setMsg("msg","Ton podium est complet : retire d'abord une candidate.","err");return}$("p_"+free).value=id}
+  dirty=true;setMsg("msg","");renderGrid();
+}
+$("cgrid").addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(c)pick(c.dataset.c)});
+$("cgrid").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const c=e.target.closest("[data-c]");if(c){e.preventDefault();pick(c.dataset.c)}});
+
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();
   if(locked()){setMsg("msg","Les pronos sont fermés.","err");return}
