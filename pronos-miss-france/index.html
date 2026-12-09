@@ -30,7 +30,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <style>
 .demo{display:none;background:#3a2a0a;border-bottom:1px dashed var(--gold);color:var(--gold);padding:10px max(5vw,16px);font-size:13px;text-align:center}
 .demo.on{display:block}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:clamp(420px,46vw,560px);display:flex;align-items:center;background:radial-gradient(60% 80% at 80% 20%,#5a2f8a 0%,transparent 70%),radial-gradient(50% 60% at 95% 90%,#2a4fb0 0%,transparent 70%),#0b0626 url("bg.webp") 70% 50%/cover no-repeat}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);min-height:clamp(420px,46vw,560px);display:flex;align-items:center;background:radial-gradient(60% 80% at 80% 20%,#5a2f8a 0%,transparent 70%),radial-gradient(50% 60% at 95% 90%,#2a4fb0 0%,transparent 70%),#0b0626 url("bg.webp") 73% 50%/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0626e6 0%,#0b0626b3 38%,#0b062600 70%),linear-gradient(0deg,#0b0626 0%,#0b062600 30%)}
 .hero .wrap{position:relative;width:100%}
 .hero .txt{max-width:560px}
@@ -44,7 +44,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .pill{display:inline-block;margin-top:18px;padding:6px 14px;border-radius:999px;border:1px solid #f3c77c55;background:#0b062699;backdrop-filter:blur(6px);font-size:14px}
 .tf1{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:var(--mute)}
 .tf1 b{background:#fff;color:#0b0626;border-radius:4px;padding:1px 6px;font-weight:800;letter-spacing:.02em}
-@media(max-width:700px){.hero{align-items:flex-end;padding-top:40px}.hero::before{background:linear-gradient(0deg,var(--bg) 40%,#0b062600 90%)}}
+@media(max-width:700px){.hero{align-items:flex-end;padding-top:270px;background-size:auto 440px,auto 440px,auto 440px;background-position:0 0,0 0,78% 0}.hero::before{background:linear-gradient(0deg,#0b0626 52%,#0b062600 88%)}}
 </style>
 <div class="demo" id="demo">Mode aperçu : tout reste sur ce navigateur, les pronos affichés sont des exemples. Code organisateur pour tester : <b>demo</b>.</div>
 <header class="band hero">
@@ -52,7 +52,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <div class="txt">
       <img class="logo" src="logo.png" alt="" onerror="this.remove()">
       <h1>Les pronos <em>Miss France</em> 2027</h1>
-      <p>Choisis ta Miss France, ta 1ère et ta 2e dauphine parmi les 31 candidates. Rendez-vous le samedi 12 décembre à 21h10 : les points tombent dès le sacre.</p>
+      <p>Choisis ta Miss France, ta 1ère et ta 2e dauphine parmi les 31 candidates. Rendez-vous le samedi 12 décembre à 21h10 sur TF1. Tu peux modifier ton prono jusqu'à 21h30, et les points tombent dès le sacre.</p>
       <div class="count" id="count"><span>Chargement…</span></div>
       <div class="pill" id="status">Connexion au tableau des pronos…</div>
       <div><span class="tf1">En direct sur <b>TF1</b> et TF1+ depuis l'Arena Futuroscope</span></div>
@@ -109,12 +109,9 @@ select:disabled,input:disabled,textarea:disabled{opacity:.6}
   <div class="wrap grid2">
     <div class="card">
       <h2 id="formTitle">Ton pronostic</h2>
-      <p class="mute small" id="formHint">Un prono par personne, modifiable jusqu'au samedi 12 décembre, 21h10.</p>
+      <p class="mute small" id="formHint">Un prono par personne, modifiable jusqu'au samedi 12 décembre, 21h30.</p>
       <form class="form" id="form" autocomplete="off">
-        <div class="row2">
-          <div><label for="fn">Prénom</label><input id="fn" maxlength="30" required></div>
-          <div><label for="ln">Nom</label><input id="ln" maxlength="30" required></div>
-        </div>
+        <div><label for="fn">Ton prénom <small>(juste le prénom. Si un collègue a le même, ajoute l'initiale du nom : Julie M)</small></label><input id="fn" maxlength="30" required autocomplete="given-name"></div>
         <div><label for="p_mf"><span class="medal m1">1</span>Miss France 2027</label><select id="p_mf" required></select></div>
         <div><label for="p_d1"><span class="medal m2">2</span>1ère dauphine</label><select id="p_d1" required></select></div>
         <div><label for="p_d2"><span class="medal m3">3</span>2e dauphine</label><select id="p_d2" required></select></div>
@@ -186,9 +183,8 @@ select:disabled,input:disabled,textarea:disabled{opacity:.6}
   <div class="wrap card" style="margin-top:20px">
     <h2>Ajouter le prono d'un collègue</h2>
     <p class="mute small">Pour quelqu'un qui préfère t'envoyer son prono par message : tu le saisis ici, il apparaît dans le classement comme les autres.</p>
-    <div class="row2" style="margin-top:16px">
+    <div style="margin-top:16px">
       <div><label for="m_fn">Prénom</label><input id="m_fn" maxlength="30"></div>
-      <div><label for="m_ln">Nom</label><input id="m_ln" maxlength="30"></div>
     </div>
     <div class="row3">
       <div><label for="m_mf"><span class="medal m1">1</span>Miss France</label><select id="m_mf"></select></div>
@@ -201,6 +197,47 @@ select:disabled,input:disabled,textarea:disabled{opacity:.6}
     </div>
   </div>
 </section>
+
+<style>
+.pfcard{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:start;margin-top:18px}
+.pfcard .prev{aspect-ratio:3/4;border-radius:14px;border:1px dashed var(--line);background:#120a33;display:grid;place-items:center;overflow:hidden;color:var(--mute);font-size:13px;text-align:center;padding:8px}
+.pfcard .prev img{width:100%;height:100%;object-fit:cover;display:block}
+input[type=file]{padding:10px 12px;min-height:48px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:22px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pc.me{border-color:var(--gold)}
+.pc .pim{aspect-ratio:3/4;display:block;width:100%;object-fit:cover;cursor:zoom-in;background:#160c3d}
+.pc .pcap{padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.pc .pcap small{color:var(--gold);font-weight:600}
+.pc .del{margin:0 12px 12px}
+.zoom{position:fixed;inset:0;z-index:50;background:#05021aee;display:none;place-items:center;padding:20px;cursor:zoom-out}
+.zoom.on{display:grid}
+.zoom figure{margin:0;text-align:center}
+.zoom img{max-width:min(92vw,520px);max-height:80vh;border-radius:18px;border:2px solid var(--gold);box-shadow:0 0 60px #f3a05a55}
+.zoom figcaption{margin-top:10px;font-weight:800;font-size:18px;color:var(--gold)}
+@media(max-width:560px){.pfcard{grid-template-columns:1fr}.pfcard .prev{max-width:150px}.pgrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}}
+</style>
+<section class="band" id="profils" style="padding-top:0">
+  <div class="wrap">
+    <h2>Mon plus beau profil</h2>
+    <p class="mute small">Génère-toi en Miss France avec ton IA préférée (Gemini, ChatGPT, Claude…), puis dépose ta photo ici. Elle apparaît dans la galerie, visible par tous les participants, et à côté de ton prénom dans le récap. Tu peux la remplacer quand tu veux.</p>
+    <form class="card pfcard" id="pform" autocomplete="off">
+      <div style="display:grid;gap:16px">
+        <div><label for="pf_fn">Ton prénom <small>(le même que pour ton prono)</small></label><input id="pf_fn" maxlength="30" required></div>
+        <div><label for="pf_file">Ta photo <small>(elle est recadrée en portrait et réduite automatiquement)</small></label><input id="pf_file" type="file" accept="image/*"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <button type="submit" id="pf_go" disabled>Publier ma photo</button>
+          <button type="button" class="ghost" id="pf_del" style="display:none">Retirer ma photo</button>
+          <span class="msg" id="pf_msg" role="status"></span>
+        </div>
+      </div>
+      <div class="prev" id="pf_prev">Aperçu</div>
+    </form>
+    <h2 id="pgTitle" style="font-size:clamp(22px,3vw,30px);margin-top:34px">La galerie des Miss</h2>
+    <div class="pgrid" id="pgrid"><p class="empty">Chargement…</p></div>
+  </div>
+</section>
+<div class="zoom" id="zoom" role="dialog" aria-label="Photo agrandie"><figure><img id="zimg" alt=""><figcaption id="zcap"></figcaption></figure></div>
 
 <style>
 .tbl{width:100%;border-collapse:collapse;margin-top:18px}
@@ -246,7 +283,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbxftg0VOKpzBNcGQB81da6u
 
 const C=[["alsace","Alsace","Chiara Blazevic"],["aquitaine","Aquitaine","Solène Videau"],["auvergne","Auvergne","Lina Berthelier"],["bourgogne","Bourgogne","Ilona Perrot"],["bretagne","Bretagne","Margot Ferré-Bernard"],["centre","Centre-Val de Loire","Justine Bourrelier"],["champagne","Champagne-Ardenne","Céline Leduc"],["corse","Corse","Satine Nomary"],["cotedazur","Côte d'Azur","May Haoues"],["franchecomte","Franche-Comté","Emma Ninot"],["guadeloupe","Guadeloupe","Julia Désirée"],["guyane","Guyane","Sandra Justine"],["iledefrance","Île-de-France","Camilla Alash"],["languedoc","Languedoc","Candice Gauch"],["limousin","Limousin","Élise Escuriol"],["lorraine","Lorraine","Léane Froment"],["martinique","Martinique","Maureen Lucea-Merlin"],["mayotte","Mayotte","Emma Saïd Issouf"],["midipyrenees","Midi-Pyrénées","Carla Rachaïl"],["nord","Nord-Pas-de-Calais","Shana Mendes"],["normandie","Normandie","Pauline Gourlez"],["nouvellecaledonie","Nouvelle-Calédonie","Lana Prost"],["paysdelaloire","Pays de la Loire","Maëlle Hamon"],["picardie","Picardie","Marie Villez"],["poitou","Poitou-Charentes","Mandy Goudal"],["provence","Provence","Ophélie Vitalbo"],["reunion","Réunion","Laëtitia Roguet"],["rhonealpes","Rhône-Alpes","Julia Grid-Costantino"],["roussillon","Roussillon","Juliette Gauthier"],["saintmartin","Saint-Martin et Saint-Barthélemy","Naïla Parotte"],["tahiti","Tahiti","Leia Diard"]];
 const CM=Object.fromEntries(C.map(c=>[c[0],c]));
-const LOCK=Date.UTC(2026,11,12,20,10); // samedi 12/12/2026, 21h10 heure de Paris
+const LOCK=Date.UTC(2026,11,12,20,30); // samedi 12/12/2026, 21h30 heure de Paris
 const PTS={mf:10,d1:6,d2:4},BONUS=2,K=["mf","d1","d2"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -267,28 +304,41 @@ const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").re
 function mock(p){
   let s=null;try{s=JSON.parse(ls.get("mfp-demo")||"null")}catch(e){}
   if(!s){const t=Date.now();s={results:null,pronos:[
-    {id:"p-camilledurand",token:"x1",name:"Camille Durand",mf:"tahiti",d1:"auvergne",d2:"provence",comment:"Exemple : Tahiti, sans hésiter.",at:t-6e5},
-    {id:"p-thomasmartin",token:"x2",name:"Thomas Martin",mf:"auvergne",d1:"tahiti",d2:"corse",comment:"",at:t-5e5},
-    {id:"p-sarahlopez",token:"x3",name:"Sarah Lopez",mf:"provence",d1:"tahiti",d2:"auvergne",comment:"Exemple : la kiné va tout rafler.",at:t-4e5}]}}
+    {id:"p-camille",token:"x1",name:"Camille",mf:"tahiti",d1:"auvergne",d2:"provence",comment:"Exemple : Tahiti, sans hésiter.",at:t-6e5},
+    {id:"p-thomas",token:"x2",name:"Thomas",mf:"auvergne",d1:"tahiti",d2:"corse",comment:"",at:t-5e5},
+    {id:"p-sarah",token:"x3",name:"Sarah",mf:"provence",d1:"tahiti",d2:"auvergne",comment:"Exemple : la kiné va tout rafler.",at:t-4e5}]}}
   const admin=p.code==="demo",locked=Date.now()>=LOCK,out=r=>{ls.set("mfp-demo",JSON.stringify(s));return r};
   const valid=()=>{const v=K.map(k=>p[k]);return v.every(x=>CM[x])&&new Set(v).size===3};
   if(p.action==="save"||p.action==="adminAdd"){
     const adm=p.action==="adminAdd";
     if(adm&&!admin)return{ok:false,error:"Code organisateur incorrect."};
     if(!adm&&locked)return{ok:false,error:"Les pronos sont fermés."};
-    const first=String(p.first||"").trim(),last=String(p.last||"").trim();
-    if(!first||!last)return{ok:false,error:"Renseigne le prénom et le nom."};
+    const first=String(p.first||"").trim();
+    if(!first)return{ok:false,error:"Renseigne ton prénom."};
     if(!valid())return{ok:false,error:"Choisis trois candidates différentes."};
-    const id=(adm?"m-":"p-")+norm(first+last),old=s.pronos.find(x=>x.id===id||x.id==="p-"+norm(first+last)||x.id==="m-"+norm(first+last));
-    if(old&&!adm&&old.token!==TOKEN)return{ok:false,error:"Ce nom a déjà un prono. Si c'est toi, utilise l'appareil de ta première saisie."};
+    const base=norm(first),named=s.pronos.find(x=>x.id==="p-"+base||x.id==="m-"+base);
+    const old=adm?named:s.pronos.find(x=>x.token&&x.token===TOKEN);
+    if(!adm&&named&&named!==old)return{ok:false,error:"Un collègue a déjà ce prénom : ajoute l'initiale de ton nom (ex : Julie M)."};
     s.pronos=s.pronos.filter(x=>x!==old);
-    s.pronos.push({id:old?old.id:id,token:adm?"":TOKEN,name:first+" "+last,mf:p.mf,d1:p.d1,d2:p.d2,comment:adm?"":String(p.comment||"").slice(0,160),at:Date.now()});
+    s.pronos.push({id:adm?(old?old.id:"m-"+base):"p-"+base,token:adm?"":TOKEN,name:first,mf:p.mf,d1:p.d1,d2:p.d2,comment:adm?"":String(p.comment||"").slice(0,160),at:Date.now()});
     return out({ok:true});
   }
+  s.profiles=s.profiles||[];
+  const pidOf=(tok,name)=>{const o=s.pronos.find(x=>x.token&&x.token===tok);return o?o.id:"p-"+norm(name)};
+  if(p.action==="photo"){
+    const first=String(p.first||"").trim();if(!first)return{ok:false,error:"Renseigne ton prénom."};
+    if(!/^data:image\/jpeg;base64,/.test(String(p.img||""))||p.img.length>46000)return{ok:false,error:"Photo non valide ou trop lourde."};
+    const pid=pidOf(TOKEN,first),other=s.profiles.find(x=>x.token!==TOKEN&&x.pid===pid),named=s.pronos.find(x=>x.id===pid&&x.token!==TOKEN);
+    if(other||named)return{ok:false,error:"Un collègue a déjà ce prénom : ajoute l'initiale de ton nom (ex : Julie M)."};
+    s.profiles=s.profiles.filter(x=>x.token!==TOKEN);s.profiles.push({token:TOKEN,pid,name:first,img:p.img,at:Date.now()});return out({ok:true});
+  }
+  if(p.action==="photoDelete"){s.profiles=s.profiles.filter(x=>x.token!==TOKEN);return out({ok:true})}
+  if(p.action==="adminPhotoDelete"){if(!admin)return{ok:false,error:"Code incorrect."};s.profiles=s.profiles.filter(x=>x.pid!==p.id);return out({ok:true})}
+  if(p.action==="photos"){const o={};for(const x of s.profiles)if((p.ids||[]).includes(x.pid))o[x.pid]=x.img;return{ok:true,photos:o}}
   if(p.action==="adminDelete"){if(!admin)return{ok:false,error:"Code incorrect."};s.pronos=s.pronos.filter(x=>x.id!==p.id);return out({ok:true})}
   if(p.action==="adminResults"){if(!admin)return{ok:false,error:"Code incorrect."};if(!valid())return{ok:false,error:"Trois candidates différentes."};s.results={mf:p.mf,d1:p.d1,d2:p.d2};return out({ok:true})}
   if(p.action==="adminUnpublish"){if(!admin)return{ok:false,error:"Code incorrect."};s.results=null;return out({ok:true})}
-  return {ok:true,admin,results:s.results,pronos:s.pronos.map(x=>({id:x.id,name:x.name,comment:x.comment,at:x.at,mine:x.token===TOKEN,mf:x.mf,d1:x.d1,d2:x.d2}))};
+  return {ok:true,admin,results:s.results,profiles:s.profiles.map(x=>({id:x.pid,name:x.name,at:x.at,mine:x.token===TOKEN})),pronos:s.pronos.map(x=>({id:x.id,name:x.name,comment:x.comment,at:x.at,mine:x.token===TOKEN,mf:x.mf,d1:x.d1,d2:x.d2}))};
 }
 async function call(p){
   p.token=TOKEN;const code=ss.get("mfp-code");if(code)p.code=code;
@@ -298,7 +348,7 @@ async function call(p){
   return await r.json();
 }
 
-let me=null,owner=false,pronos=[],results=null,loaded=false,dirty=false,armed=null,busy=false;
+let me=null,owner=false,profiles=[],PC={},pimg=null,parm=null,pbusy=false,pronos=[],results=null,loaded=false,dirty=false,armed=null,busy=false;
 const locked=()=>Date.now()>=LOCK;
 // Photos des candidates : dépose un fichier photos/<id>.jpg dans le dossier de la page, puis ajoute son id ici (ex : "tahiti").
 const PHOTO_IDS=new Set(["alsace","aquitaine","auvergne","bourgogne","bretagne","centre","champagne","corse","cotedazur","franchecomte","guadeloupe","guyane","iledefrance","languedoc","limousin","lorraine","martinique","mayotte","midipyrenees","nord","normandie","nouvellecaledonie","paysdelaloire","picardie","poitou","provence","reunion","rhonealpes","roussillon","saintmartin","tahiti"]);
@@ -341,10 +391,10 @@ function renderForm(){
   const mine=pronos.find(p=>p.mine);
   const off=!loaded||locked();
   for(const el of $("form").querySelectorAll("input,select,textarea,button"))el.disabled=off;
-  if(mine&&!dirty){const parts=String(mine.name).split(" ");$("fn").value=mine.first||parts[0]||"";$("ln").value=mine.last||parts.slice(1).join(" ")||"";for(const k of K)$("p_"+k).value=mine[k]||"";$("p_cm").value=mine.comment||""}
+  if(mine&&!dirty){$("fn").value=mine.name||"";for(const k of K)$("p_"+k).value=mine[k]||"";$("p_cm").value=mine.comment||""}
   $("save").textContent=mine?"Mettre à jour mon prono":"Enregistrer mon prono";
-  if(locked()){$("formTitle").textContent=mine?"Ton prono est verrouillé":"Les pronos sont fermés";$("formHint").textContent=mine?"Bonne chance ! Ton choix est figé depuis samedi 21h10.":"La fermeture a eu lieu samedi 12 décembre à 21h10."}
-  else if(mine){$("formHint").textContent="Ton prono est bien enregistré. Tu peux le modifier jusqu'au samedi 12 décembre, 21h10."}
+  if(locked()){$("formTitle").textContent=mine?"Ton prono est verrouillé":"Les pronos sont fermés";$("formHint").textContent=mine?"Bonne chance ! Ton choix est figé depuis samedi 21h30.":"La fermeture a eu lieu samedi 12 décembre à 21h30."}
+  else if(mine){$("formHint").textContent="Ton prono est bien enregistré. Tu peux le modifier jusqu'au samedi 12 décembre, 21h30 (depuis ce même navigateur)."}
 }
 
 function renderList(){
@@ -359,10 +409,11 @@ function renderList(){
     if(m==="ex")return `${t}<span class="tag ex">+${PTS[k]}</span>`;if(m==="bo")return `${t}<span class="tag bo">+${BONUS}</span>`;
     return m==="no"?`<span class="miss">${t}</span>`:t};
   body.innerHTML=`<table class="tbl stack"><thead><tr>${results?'<th class="num">Rang</th>':""}<th>Participant</th><th>Miss France</th><th>1ère dauphine</th><th>2e dauphine</th>${results?'<th class="num">Points</th>':""}${owner?"<th></th>":""}</tr></thead><tbody>`+
-    rows.map(r=>`<tr class="${r.mine?"me":""}">${results?`<td class="num">${r.rank}</td>`:""}<td><b>${esc(r.name)}</b>${r.comment?`<span class="cmt">${esc(r.comment)}</span>`:""}</td><td>${cell(r,"mf")}</td><td>${cell(r,"d1")}</td><td>${cell(r,"d2")}</td>${results?`<td class="num"><span class="pts">${r.s.pts}</span></td>`:""}${owner?`<td>${delBtn(r.id)}</td>`:""}</tr>`).join("")+"</tbody></table>";
+    rows.map(r=>`<tr class="${r.mine?"me":""}">${results?`<td class="num">${r.rank}</td>`:""}<td><span class="pk">${pav(r.id)}<b>${esc(r.name)}</b></span>${r.comment?`<span class="cmt">${esc(r.comment)}</span>`:""}</td><td>${cell(r,"mf")}</td><td>${cell(r,"d1")}</td><td>${cell(r,"d2")}</td>${results?`<td class="num"><span class="pts">${r.s.pts}</span></td>`:""}${owner?`<td>${delBtn(r.id)}</td>`:""}</tr>`).join("")+"</tbody></table>";
   const t=body.querySelector("table"),hd=[...t.rows[0].cells].map(c=>c.textContent);
   for(const tr of t.tBodies[0].rows)[...tr.cells].forEach((c,i)=>{c.dataset.l=hd[i]||""});
 }
+const pav=id=>PC[id]?`<img class="av" src="${PC[id].url}" alt="">`:"";
 const delBtn=id=>`<button class="del${armed===id?" arm":""}" data-del="${esc(id)}">${armed===id?"Confirmer ?":"Retirer"}</button>`;
 
 function renderBoard(){
@@ -389,14 +440,14 @@ function renderStatus(){
   const n=pronos.length;
   s.textContent=results?"Résultats publiés : découvre le classement !":`${n} prono${n>1?"s":""} enregistré${n>1?"s":""}`;
 }
-function render(){renderStatus();renderForm();renderBoard();renderAdmin();renderGrid();renderList();tick()}
+function render(){renderStatus();renderForm();renderBoard();renderAdmin();renderGrid();renderList();renderProfiles();tick();syncPhotos()}
 
 async function refresh(){
   if(busy)return;
   try{
     const r=await call({action:"state"});
     if(!r||!r.ok)throw new Error("state");
-    pronos=r.pronos||[];results=r.results||null;owner=!!r.admin;loaded=true;
+    pronos=r.pronos||[];profiles=r.profiles||[];results=r.results||null;owner=!!r.admin;loaded=true;
     if(armed&&!pronos.some(p=>p.id===armed))armed=null;
     render();
   }catch(e){
@@ -439,14 +490,86 @@ $("cgrid").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();
   if(locked()){setMsg("msg","Les pronos sont fermés.","err");return}
-  const first=$("fn").value.trim(),last=$("ln").value.trim(),v=Object.fromEntries(K.map(k=>[k,$("p_"+k).value]));
-  if(!first||!last){setMsg("msg","Renseigne ton prénom et ton nom.","err");return}
+  const first=$("fn").value.trim(),v=Object.fromEntries(K.map(k=>[k,$("p_"+k).value]));
+  if(!first){setMsg("msg","Renseigne ton prénom.","err");return}
   if(K.some(k=>!v[k])){setMsg("msg","Choisis une candidate pour chaque place.","err");return}
   if(new Set(K.map(k=>v[k])).size<3){setMsg("msg","Une même candidate ne peut pas occuper deux places.","err");return}
   $("save").disabled=true;setMsg("msg","Enregistrement…");
-  await act({action:"save",first,last,...v,comment:$("p_cm").value.trim()},"msg","Prono enregistré !",()=>{dirty=false});
+  ls.set("mfp-fn",first);await act({action:"save",first,...v,comment:$("p_cm").value.trim()},"msg","Prono enregistré !",()=>{dirty=false});
   $("save").disabled=locked();
 });
+// ---- Mon plus beau profil
+async function syncPhotos(){
+  if(pbusy)return;
+  const need=profiles.filter(p=>!PC[p.id]||PC[p.id].at!==p.at);
+  if(!need.length)return;
+  pbusy=true;
+  try{
+    for(let i=0;i<need.length;i+=8){
+      const part=need.slice(i,i+8),r=await call({action:"photos",ids:part.map(p=>p.id)});
+      if(r&&r.ok)for(const p of part)if(r.photos&&r.photos[p.id])PC[p.id]={at:p.at,url:r.photos[p.id]};
+    }
+  }catch(e){}
+  pbusy=false;renderProfiles();renderList();
+}
+function renderProfiles(){
+  const mine=profiles.find(p=>p.mine);
+  const f=$("pf_fn");
+  if(!f.dataset.t){const v=(mine&&mine.name)||((pronos.find(p=>p.mine)||{}).name)||ls.get("mfp-fn")||"";if(v&&!f.value)f.value=v}
+  $("pf_del").style.display=mine?"inline-block":"none";
+  $("pf_go").textContent=mine?"Remplacer ma photo":"Publier ma photo";
+  $("pf_go").disabled=!loaded||!pimg;
+  if(!pimg&&mine&&PC[mine.id])$("pf_prev").innerHTML=`<img src="${PC[mine.id].url}" alt="Ta photo actuelle">`;
+  const g=$("pgrid");
+  if(!loaded)return;
+  if(!profiles.length){g.innerHTML='<p class="empty">Personne n\'a encore posté son profil. À toi l\'honneur !</p>';return}
+  const list=profiles.slice().sort((a,b)=>(b.mine-a.mine)||String(a.name).localeCompare(String(b.name),"fr"));
+  g.innerHTML=list.map(p=>`<div class="pc${p.mine?" me":""}">${PC[p.id]?`<img class="pim" src="${PC[p.id].url}" alt="${esc(p.name)} en Miss France" data-z="${esc(p.id)}">`:'<div class="pim"></div>'}<div class="pcap"><span>${esc(p.name)}</span>${p.mine?"<small>Toi</small>":""}</div>${owner?`<button class="del${parm===p.id?" arm":""}" data-pdel="${esc(p.id)}">${parm===p.id?"Confirmer ?":"Retirer"}</button>`:""}</div>`).join("");
+}
+function readImg(file){return new Promise((ok,ko)=>{
+  const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{
+    let W=270,H=360,q=.82,out="";
+    for(let n=0;n<8;n++){
+      const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+      const sw=Math.min(im.width,im.height*3/4),sh=sw*4/3,sx=(im.width-sw)/2,sy=Math.max(0,(im.height-sh)*.2);
+      x.fillStyle="#160c3d";x.fillRect(0,0,W,H);x.drawImage(im,sx,sy,sw,sh,0,0,W,H);
+      out=c.toDataURL("image/jpeg",q);
+      if(out.length<=42000)break;
+      q-=.1;if(q<.45){q=.7;W=Math.round(W*.85);H=Math.round(H*.85)}
+    }
+    URL.revokeObjectURL(u);out.length<=45000?ok(out):ko(new Error("big"));
+  };
+  im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error("img"))};
+  im.src=u;
+})}
+$("pf_fn").addEventListener("input",()=>{$("pf_fn").dataset.t=1});
+$("pf_file").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];pimg=null;setMsg("pf_msg","");
+  if(!f){renderProfiles();return}
+  try{pimg=await readImg(f);$("pf_prev").innerHTML=`<img src="${pimg}" alt="Aperçu de ta photo">`}
+  catch(err){setMsg("pf_msg","Impossible de lire cette image, essaie un JPG ou un PNG.","err")}
+  renderProfiles();
+});
+$("pform").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const first=$("pf_fn").value.trim();
+  if(!first){setMsg("pf_msg","Renseigne ton prénom.","err");return}
+  if(!pimg){setMsg("pf_msg","Choisis d'abord une photo.","err");return}
+  $("pf_go").disabled=true;setMsg("pf_msg","Envoi de la photo…");ls.set("mfp-fn",first);
+  await act({action:"photo",first,img:pimg},"pf_msg","Photo publiée, elle est visible par tous !",()=>{pimg=null;$("pf_file").value="";$("pf_prev").textContent="Aperçu"});
+});
+$("pf_del").addEventListener("click",()=>act({action:"photoDelete"},"pf_msg","Photo retirée.",()=>{pimg=null;$("pf_prev").textContent="Aperçu"}));
+$("pgrid").addEventListener("click",async e=>{
+  const z=e.target.closest("[data-z]");
+  if(z){const p=profiles.find(x=>x.id===z.dataset.z);$("zimg").src=z.src;$("zcap").textContent=p?p.name:"";$("zoom").classList.add("on");return}
+  const b=e.target.closest("[data-pdel]");if(!b||!owner)return;
+  const id=b.dataset.pdel;
+  if(parm!==id){parm=id;renderProfiles();setTimeout(()=>{if(parm===id){parm=null;renderProfiles()}},4000);return}
+  parm=null;busy=true;try{await call({action:"adminPhotoDelete",id})}catch(err){}busy=false;refresh();
+});
+$("zoom").addEventListener("click",()=>$("zoom").classList.remove("on"));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("zoom").classList.remove("on")});
 $("pub").addEventListener("click",()=>{
   const v=Object.fromEntries(K.map(k=>[k,$("r_"+k).value]));
   if(K.some(k=>!v[k])){setMsg("amsg","Choisis les trois candidates.","err");return}
@@ -455,11 +578,11 @@ $("pub").addEventListener("click",()=>{
 });
 $("unpub").addEventListener("click",()=>act({action:"adminUnpublish"},"amsg","Résultats retirés.",()=>{delete $("admin").dataset.init}));
 $("madd").addEventListener("click",()=>{
-  const first=$("m_fn").value.trim(),last=$("m_ln").value.trim(),v=Object.fromEntries(K.map(k=>[k,$("m_"+k).value]));
-  if(!first||!last){setMsg("mmsg","Renseigne le prénom et le nom.","err");return}
+  const first=$("m_fn").value.trim(),v=Object.fromEntries(K.map(k=>[k,$("m_"+k).value]));
+  if(!first){setMsg("mmsg","Renseigne le prénom.","err");return}
   if(K.some(k=>!v[k])){setMsg("mmsg","Choisis une candidate pour chaque place.","err");return}
   if(new Set(K.map(k=>v[k])).size<3){setMsg("mmsg","Trois candidates différentes, s'il te plaît.","err");return}
-  act({action:"adminAdd",first,last,...v},"mmsg","Prono de "+first+" "+last+" ajouté.",()=>{for(const f of ["m_fn","m_ln",...K.map(k=>"m_"+k)])$(f).value=""});
+  act({action:"adminAdd",first,...v},"mmsg","Prono de "+first+" ajouté.",()=>{for(const f of ["m_fn",...K.map(k=>"m_"+k)])$(f).value=""});
 });
 document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-del]");if(!b||!owner)return;
