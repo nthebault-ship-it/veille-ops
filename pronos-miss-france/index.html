@@ -301,7 +301,7 @@ async function call(p){
 let me=null,owner=false,pronos=[],results=null,loaded=false,dirty=false,armed=null,busy=false;
 const locked=()=>Date.now()>=LOCK;
 // Photos des candidates : dépose un fichier photos/<id>.jpg dans le dossier de la page, puis ajoute son id ici (ex : "tahiti").
-const PHOTO_IDS=new Set([]);
+const PHOTO_IDS=new Set(["alsace","aquitaine","auvergne","bourgogne","bretagne","centre","champagne","corse","cotedazur","franchecomte","guadeloupe","guyane","iledefrance","languedoc","limousin","lorraine","martinique","mayotte","midipyrenees","nord","normandie","nouvellecaledonie","paysdelaloire","picardie","poitou","provence","reunion","rhonealpes","roussillon","saintmartin","tahiti"]);
 const ini=id=>CM[id]?CM[id][2].split(/[\s-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join(""):"";
 const purl=id=>PHOTO_IDS.has(id)?"photos/"+id+".jpg":"";
 const av=id=>{if(!CM[id])return "";const u=purl(id);return u?`<img class="av" src="${esc(u)}" alt="" loading="lazy">`:`<span class="av">${esc(ini(id))}</span>`};
