@@ -1,0 +1,39 @@
+# Collecte SANS IA de la veille OPS. LIVRÉ DÉSACTIVÉ : seul le déclenchement manuel existe (pas de planification).
+# Pour activer le mode quotidien, décommenter le bloc "schedule" ET créer le secret COLLECT_PASS (différent du mot de passe de l'équipe).
+# Aucun mot de passe d'équipe, aucun appel d'IA, aucun service payant. Dépôt public => minutes GitHub Actions gratuites (à confirmer dans Réglages > Facturation).
+name: Collecte veille OPS (sans IA)
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Sources à lire (identifiants séparés par des virgules, vide = toutes)"
+        required: false
+        default: ""
+  # schedule:
+  #   - cron: "23 5 * * *"   # tous les jours ~7h heure de Paris — À DÉCOMMENTER seulement après validation du pilote
+permissions:
+  contents: write
+concurrency:
+  group: collecte-veille-ops
+  cancel-in-progress: false
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Tests
+        run: node collector/test/run.js
+      - name: Collecte
+        env:
+          COLLECT_PASS: ${{ secrets.COLLECT_PASS }}
+        run: |
+          test -n "$COLLECT_PASS" || { echo "Secret COLLECT_PASS absent : collecte annulée, rien n'est modifié."; exit 0; }
+          node collector/collect.js ${{ github.event.inputs.sources != '' && format('--only {0}', github.event.inputs.sources) || '' }}
+      - name: Enregistrer la mémoire chiffrée
+        run: |
+          git config user.name "collecte-veille-ops"; git config user.email "collecte@users.noreply.github.com"
+          git add collector-data/*.enc.json || true
+          git diff --cached --quiet && echo "Rien de nouveau." || { git commit -m "Collecte : mémoire chiffrée mise à jour"; git pull --rebase; git push; }

@@ -1,3 +1,5 @@
 ops-data.js
 *.plain.json
 editions/*.json
+collector-data/*.tmp
+collector-data/*.plain.json

@@ -1,0 +1,151 @@
+{
+ "version": 1,
+ "note": "Registre public des sources (aucune donnée métier, aucun secret). 'groupe' : A direct, B international, C créateurs, D palmarès/presse. 'pilote' : liste figée du test à blanc.",
+ "sources": [
+  {
+   "id": "m6-unlimited",
+   "nom": "M6 Unlimited",
+   "groupe": "A",
+   "pays": "France",
+   "urls": [
+    "https://www.m6unlimited.fr/"
+   ],
+   "pilote": "prioritaire"
+  },
+  {
+   "id": "francetv-pub",
+   "nom": "FranceTV Publicité",
+   "groupe": "A",
+   "pays": "France",
+   "urls": [
+    "https://www.francetvpub.fr/",
+    "https://www.francetvpub.fr/nos-realisations-marquantes/"
+   ],
+   "pilote": "prioritaire",
+   "note": "HTTP 403 pour l'agent honnête : pas de contournement ; couverture indirecte (presse pro, recherche ciblée par Claude)."
+  },
+  {
+   "id": "canal-brand",
+   "nom": "CANAL+ Brand Solutions",
+   "groupe": "A",
+   "pays": "France",
+   "urls": [
+    "https://www.canalplusbrandsolutions.com/"
+   ],
+   "pilote": "prioritaire",
+   "note": "domaine à vérifier (aucune résolution) ; trouver le domaine actuel avant le pilote"
+  },
+  {
+   "id": "rmc-bfm-ads",
+   "nom": "RMC BFM Ads (CMA Media)",
+   "groupe": "A",
+   "pays": "France",
+   "urls": [
+    "https://www.brandshelter.com/"
+   ],
+   "pilote": "prioritaire",
+   "note": "rmcbfmads.fr redirige vers une page de domaine enregistré ; altice-media-ads = ancien nom de la même régie (retiré). Domaine officiel actuel à confirmer ; couverture indirecte via CB News / The Media Leader.",
+   "verifie": false
+  },
+  {
+   "id": "itv-media",
+   "nom": "ITV Media",
+   "groupe": "B",
+   "pays": "Royaume-Uni",
+   "urls": [
+    "https://www.itvmedia.co.uk/"
+   ],
+   "pilote": "accessible"
+  },
+  {
+   "id": "channel4-sales",
+   "nom": "Channel 4 Sales",
+   "groupe": "B",
+   "pays": "Royaume-Uni",
+   "urls": [
+    "https://www.channel4.com/press/news"
+   ],
+   "pilote": "accessible"
+  },
+  {
+   "id": "ad-alliance",
+   "nom": "Ad Alliance",
+   "groupe": "B",
+   "pays": "Allemagne",
+   "urls": [
+    "https://www.ad-alliance.de/"
+   ],
+   "pilote": "accessible"
+  },
+  {
+   "id": "sevenone",
+   "nom": "Seven.One Media",
+   "groupe": "B",
+   "pays": "Allemagne",
+   "urls": [
+    "https://www.sevenonemedia.de/"
+   ],
+   "pilote": "accessible"
+  },
+  {
+   "id": "dpg-egta",
+   "nom": "egta",
+   "groupe": "D",
+   "pays": "Europe",
+   "urls": [
+    "https://www.egta.com/"
+   ],
+   "pilote": "accessible"
+  },
+  {
+   "id": "cbnews",
+   "nom": "CB News",
+   "groupe": "D",
+   "pays": "France",
+   "urls": [
+    "https://www.cbnews.fr/"
+   ],
+   "pilote": "difficile"
+  },
+  {
+   "id": "strategies",
+   "nom": "Stratégies",
+   "groupe": "D",
+   "pays": "France",
+   "urls": [
+    "https://www.strategies.fr/"
+   ],
+   "pilote": "difficile"
+  },
+  {
+   "id": "campaign-uk",
+   "nom": "Campaign",
+   "groupe": "D",
+   "pays": "Royaume-Uni",
+   "urls": [
+    "https://www.campaignlive.co.uk/"
+   ],
+   "pilote": "difficile"
+  },
+  {
+   "id": "thinkbox",
+   "nom": "Thinkbox",
+   "groupe": "B",
+   "pays": "Royaume-Uni",
+   "urls": [
+    "https://www.thinkbox.tv/"
+   ],
+   "pilote": "difficile"
+  },
+  {
+   "id": "sky-media",
+   "nom": "Sky Media",
+   "groupe": "B",
+   "pays": "Royaume-Uni",
+   "urls": [
+    "https://www.skymedia.co.uk/"
+   ],
+   "pilote": "difficile"
+  }
+ ]
+}

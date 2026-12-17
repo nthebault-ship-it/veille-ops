@@ -1,0 +1,20 @@
+/* Tests sans réseau : node collector/test/run.js */
+const assert = require('assert'), X = require('../lib/extract'), S = require('../lib/score'), H = require('../lib/http'), crypto = require('crypto');
+let n = 0; const t = (name, f) => { try { f(); n++; console.log('ok  ', name); } catch (e) { console.error('ÉCHEC', name, '-', e.message); process.exitCode = 1; } };
+t('adresse canonique : suivi retiré, paramètres utiles gardés', () => assert.strictEqual(X.canonical('https://www.a.fr/x/?utm_source=z&id=3#top'), 'https://a.fr/x?id=3'));
+t('flux RSS lu', () => assert.strictEqual(X.parseFeed('<rss><item><title>T</title><link>https://a.fr/1</link><pubDate>Tue, 01 Dec 2026 08:00:00 GMT</pubDate></item></rss>')[0].date, '2026-12-01'));
+t('HTTP 200 vide = pas lu', () => assert.strictEqual(X.diagnose('<html><body></body></html>', ''), 'empty'));
+t('HTTP 200 consentement = pas lu', () => assert.strictEqual(X.diagnose('<html>cookie consent</html>', 'Accepter'), 'consent'));
+t('HTTP 200 captcha = pas lu', () => assert.strictEqual(X.diagnose('<html>Just a moment... captcha</html>', ''), 'captcha'));
+t('page normale = ok', () => assert.strictEqual(X.diagnose('<html></html>', 'x'.repeat(900)), 'ok'));
+t('menu/publicité retirés avant empreinte', () => { const a = X.mainText('<nav>Menu A</nav><article>' + 'Contenu utile. '.repeat(40) + '</article><footer>2026</footer>'); const b = X.mainText('<nav>Menu B différent</nav><article>' + 'Contenu utile. '.repeat(40) + '</article><footer>2027</footer>'); assert.strictEqual(X.hashText(a), X.hashText(b)); });
+t('page vraiment modifiée = empreinte différente', () => assert.notStrictEqual(X.hashText('Une marque reprend les codes du jeu'), X.hashText('Une marque signe un sponsoring simple')));
+t('plan de site lu', () => assert.strictEqual(X.parseSitemap('<urlset><url><loc>https://a.fr/p</loc><lastmod>2026-11-30</lastmod></url></urlset>').urls[0].date, '2026-11-30'));
+t('robots.txt : Disallow respecté', () => { const r = H.parseRobots('User-agent: *\nDisallow: /prive/\nAllow: /prive/ok'); assert.ok(!H.allowedBy(r, '/prive/x')); assert.ok(H.allowedBy(r, '/prive/ok')); assert.ok(H.allowedBy(r, '/public')); });
+t('cas positif : marque × programme avec mécanique = score élevé', () => assert.ok(S.score('Arthrodont × Questions pour un champion', 'Une opération spéciale : le présentateur du jeu pose une question dans le spot de 10 secondes, la réponse est révélée dans le spot de 30 secondes. Dispositif sur mesure autour du jeu.').score >= 40));
+t('cas négatif : simple logo / sponsoring = score bas', () => assert.ok(S.score('Nomination du directeur commercial', 'Résultats trimestriels et recrutement. Le logo apparaît avant le générique.').score < 20));
+t('score ordonne, ne rejette pas : texte sans mot-clé reste listable', () => assert.ok(S.score('Titel', 'Ein Beitrag ohne bekannte Wörter').score >= 0));
+t('fenêtre 60 jours : date', () => { assert.strictEqual(S.dateKind('2026-12-01', '2026-12-17'), 'fresh'); assert.strictEqual(S.dateKind('2026-03-01', '2026-12-17'), 'recent'); assert.strictEqual(S.dateKind('', '2026-12-17'), 'unknown'); });
+t('chiffrement : mauvaise clé refusée', () => { const {encrypt, decrypt} = require('../../crypt.js'); const e = encrypt({a: 1}, 'x'); assert.deepStrictEqual(decrypt(e, 'x'), {a: 1}); assert.throws(() => decrypt(e, 'y')); });
+t('adresse non publique refusée', async () => { const r = await H.get('http://127.0.0.1/x'); assert.strictEqual(r.kind, 'error'); });
+console.log(n + ' tests passés');
