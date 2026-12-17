@@ -30,10 +30,11 @@
    "groupe": "A",
    "pays": "France",
    "urls": [
-    "https://www.canalplusbrandsolutions.com/"
+    "https://www.canalplusbrandsolutions.fr/"
    ],
    "pilote": "prioritaire",
-   "note": "domaine à vérifier (aucune résolution) ; trouver le domaine actuel avant le pilote"
+   "note": "Domaine confirmé (canalplusbrandsolutions.fr, .fr et non .com) mais HTTP 403 pour l'agent honnête : pas de contournement ; couverture indirecte (CB News, The Media Leader).",
+   "verifie": true
   },
   {
    "id": "rmc-bfm-ads",
@@ -41,11 +42,13 @@
    "groupe": "A",
    "pays": "France",
    "urls": [
-    "https://www.brandshelter.com/"
+    "https://www.cbnews.fr/medias",
+    "https://fr.themedialeader.com/tag/rmc-bfm-ads/"
    ],
    "pilote": "prioritaire",
-   "note": "rmcbfmads.fr redirige vers une page de domaine enregistré ; altice-media-ads = ancien nom de la même régie (retiré). Domaine officiel actuel à confirmer ; couverture indirecte via CB News / The Media Leader.",
-   "verifie": false
+   "note": "Aucun site officiel public trouvé (rmcbfmads.fr = domaine parqué ; ancien alticemedia-adsconnect.fr ne répond plus). Couverture INDIRECTE par la presse pro. Régie de CMA Media.",
+   "verifie": false,
+   "couverture": "indirecte"
   },
   {
    "id": "itv-media",
