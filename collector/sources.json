@@ -118,7 +118,8 @@
    "urls": [
     "https://www.strategies.fr/"
    ],
-   "pilote": "difficile"
+   "pilote": "difficile",
+   "note": "HTTP 403 (agent honnête) : pas de contournement ; couverture indirecte (CB News, The Media Leader, recherche ciblée)."
   },
   {
    "id": "campaign-uk",
@@ -128,7 +129,8 @@
    "urls": [
     "https://www.campaignlive.co.uk/"
    ],
-   "pilote": "difficile"
+   "pilote": "difficile",
+   "note": "HTTP 403 (agent honnête) et robots.txt restrictif : pas de contournement ; couverture indirecte (recherche ciblée)."
   },
   {
    "id": "thinkbox",
