@@ -23,6 +23,7 @@ const DAYS = 60;
     pages.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
     for (const p of pages) {
       if (lues >= MAXP) break;
+      if (s.filtre && !new RegExp(s.filtre, 'i').test((p.text || '') + ' ' + (p.summary || '') + ' ' + p.url)) continue;   // presse pro : on ne lit que ce qui parle des régies suivies
       const c = X.canonical(p.url); const pg = reg.pages[c];
       if (known.urls[c] && !pg) { stats.deja_connues++; reg.pages[c] = {first: TODAY, src: s.id, known: known.urls[c].id}; continue; }
       if (pg && pg.hash && pg.checked === TODAY) continue;
@@ -35,7 +36,7 @@ const DAYS = 60;
       stats.pages_lues++;
       const meta = X.metaOf(r.body), dt = X.dates(r.body, meta), title = X.titleOf(r.body, meta), h = X.hashText(text);
       if (pg && pg.hash === h) { pg.checked = TODAY; stats.inchangees++; continue; }
-      const date = dt.published || p.date || '', dk = S.dateKind(date, TODAY, DAYS), sc = S.score(title, text, {dateKind: dk});
+      const date = dt.published || p.date || '', dk = S.dateKind(date, TODAY, DAYS), sc = S.score(title, text, {dateKind: dk, url: p.url});
       const kind = pg && pg.hash ? 'modifiee' : 'nouvelle';
       reg.pages[c] = {first: pg ? pg.first : TODAY, src: s.id, hash: h, checked: TODAY, date, title: title.slice(0, 140)};
       const titleKnown = known.titles[X.norm(title)];

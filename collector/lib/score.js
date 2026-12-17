@@ -11,7 +11,9 @@ function score(title, text, meta = {}) {
   const hay = ' ' + norm(title + ' ' + text.slice(0, 9000)) + ' ';
   const m = count(hay, MECH), p = count(hay, PROG), s = count(hay, STRONG), n = count(hay, NOISE);
   const cross = /\s[×x]\s/.test(' ' + title + ' ') ? 1 : 0;           // « Marque × Programme »
-  const sc = Math.min(100, m * 6 + p * 5 + s * 14 + cross * 12 - n * 8 + (meta.dateKind === 'fresh' ? 8 : 0) - (meta.dateKind === 'old' ? 10 : 0));
+  // pages « vitrine » (offres, marques, contact, recrutement…) : jamais une OPS ; pages « cas / réalisation / campagne » : plus probable
+  const u = String(meta.url || '').toLowerCase(), vitrine = /\/(nos-offres|offres|solutions|nos-marques|marques|contact|a-propos|about|careers|carrieres|jobs|team|equipe|cgv|mentions|privacy|legal|faq|rate-?card)(\/|$|-)/.test(u) || /^(nos |our |unsere )?(offres|marques|solutions|brands|offers)\b/i.test(String(title).trim()) || /nos offres|nos marques/i.test(title), cas = /\/(case|cas-|realisation|operation|campagne|campaign|best-case|work|story|stories|projects?)(\/|$|-|s\/)/.test(u) || /best case|case study|cas client|étude de cas/i.test(title);
+  const sc = Math.min(100, (vitrine && !cas ? -25 : 0) + (cas ? 10 : 0) + m * 6 + p * 5 + s * 14 + cross * 12 - n * 8 + (meta.dateKind === 'fresh' ? 8 : 0) - (meta.dateKind === 'old' ? 10 : 0));
   return {score: Math.max(0, sc), mech: m, prog: p, strong: s, noise: n, cross};
 }
 /* Meilleures phrases de preuve (celles qui contiennent le plus d'indices), puis un extrait de 80 à 120 mots. */

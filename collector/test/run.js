@@ -18,3 +18,5 @@ t('fenêtre 60 jours : date', () => { assert.strictEqual(S.dateKind('2026-12-01'
 t('chiffrement : mauvaise clé refusée', () => { const {encrypt, decrypt} = require('../../crypt.js'); const e = encrypt({a: 1}, 'x'); assert.deepStrictEqual(decrypt(e, 'x'), {a: 1}); assert.throws(() => decrypt(e, 'y')); });
 t('adresse non publique refusée', async () => { const r = await H.get('http://127.0.0.1/x'); assert.strictEqual(r.kind, 'error'); });
 console.log(n + ' tests passés');
+t('page vitrine « Nos offres » = score nul', () => assert.strictEqual(S.score('Nos offres et solutions - M6 Unlimited', 'Nos offres', {url: 'https://x.fr/nos-offres/'}).score, 0));
+t('page « best case » reste bien classée', () => assert.ok(S.score('Best Case Umsetzung mit Eurowings', 'Eine Sonderwerbeform in der Sendung, das Format wurde integriert.', {url: 'https://x.de/best-case/eurowings'}).score >= 15));

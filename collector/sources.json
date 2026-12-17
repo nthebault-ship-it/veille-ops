@@ -151,6 +151,30 @@
     "https://www.skymedia.co.uk/"
    ],
    "pilote": "difficile"
+  },
+  {
+   "id": "media-leader",
+   "nom": "The Media Leader FR",
+   "groupe": "A",
+   "pays": "France",
+   "urls": [
+    "https://fr.themedialeader.com/"
+   ],
+   "pilote": "indirect",
+   "couvre": "concurrents directs",
+   "filtre": "M6|Unlimited|France ?T(V|élévisions)|francetv|CANAL\\+?|Canal ?Plus|RMC|BFM|CMA Media"
+  },
+  {
+   "id": "ozap",
+   "nom": "Ozap",
+   "groupe": "A",
+   "pays": "France",
+   "urls": [
+    "https://www.ozap.com/"
+   ],
+   "pilote": "indirect",
+   "couvre": "concurrents directs",
+   "filtre": "publicit|partenariat|marque|opération|M6|France ?T(V|élévisions)|CANAL"
   }
  ]
 }
