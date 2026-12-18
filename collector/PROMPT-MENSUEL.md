@@ -80,3 +80,10 @@ La fiche doit se lire vite : peu de texte, chaque rubrique dit une chose différ
 - `tf1Ideas` : 3 idées, chacune sur UN programme choisi dans `collector/PROGRAMMES-TF1.md` (liste informative : on ne décline pas chaque OPS sur tous les programmes). Les idées sont affichées en grand, sans menu déroulant : elles doivent être DÉTAILLÉES et concrètes. Champs : `scene` = 3 à 4 phrases (ce que voit le téléspectateur) ; `how` = TABLEAU de 3 étapes courtes (comment TF1 PUB et l'annonceur la montent) ; `why` = 2 phrases (pourquoi ça peut marcher) ; `kpi` = ce qu'on mesure ; `warn` (optionnel) = point d'attention.
 - `why` (« Pourquoi ça marche ») = 1 phrase d'accroche très claire, compréhensible par n'importe qui. `insights` = 3 mécanismes, chacun `t` (titre court) + `d` (2 à 4 phrases simples, sans jargon) + `ex` (« Dans cette OPS » : la preuve concrète tirée de la fiche). Chaque insight a aussi `psy` = {`k`: nom simple du mécanisme psychologique, `d`: 2 à 3 phrases sur ce qui se passe dans la tête du spectateur (biais cognitif, mémoire, émotion, attention : réactance, aversion à la perte, effet de halo, réciprocité, rareté, fluidité cognitive, etc.), en langage simple et sans exagérer ce que la science sait). Modèle : les 5 fiches pilotes (Bombay Sapphire × Rivals, Albert Heijn, KFC × Dune, IKEA × Survivor, Caprice des Dieux).
 - `adaptations` : une phrase simple, sans le format « TV : … TF1+ : … Ville : … ».
+
+## CONTRÔLE DE FORME AVANT D'IMPORTER (obligatoire)
+Pour chaque nouvelle fiche, vérifie avant `merge.js --import` :
+- `tf1Ideas[].how` est un TABLEAU JSON de 3 chaînes (jamais une seule chaîne avec des « ; »).
+- `tf1Ideas[].prog` est écrit exactement comme dans `collector/PROGRAMMES-TF1.md` (pas de « Ninja Warrior », « Une famille en or », etc. s'ils n'y sont pas).
+- 3 `insights`, chacun avec `ex` et `psy` ; `results` sans année ni durée ; `why` = 1 phrase.
+Si un point est faux, corrige-le toi-même avant d'importer.
