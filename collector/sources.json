@@ -34,10 +34,7 @@
       ],
       "pilote": "prioritaire",
       "note": "Domaine confirmé (canalplusbrandsolutions.fr, .fr et non .com) mais HTTP 403 pour l'agent honnête : pas de contournement ; couverture indirecte (CB News, The Media Leader).",
-      "verifie": true,
-      "flux": [
-        "https://news.google.com/rss/search?q=%22Canal%2B+Brand+Solutions%22+when:30d&hl=fr&gl=FR&ceid=FR:fr"
-      ]
+      "verifie": true
     },
     {
       "id": "rmc-bfm-ads",
@@ -122,10 +119,7 @@
         "https://www.strategies.fr/"
       ],
       "pilote": "difficile",
-      "note": "HTTP 403 (agent honnête) : pas de contournement ; couverture indirecte (CB News, The Media Leader, recherche ciblée).",
-      "flux": [
-        "https://news.google.com/rss/search?q=site:strategies.fr+when:30d&hl=fr&gl=FR&ceid=FR:fr"
-      ]
+      "note": "HTTP 403 (agent honnête) : pas de contournement ; couverture indirecte (CB News, The Media Leader, recherche ciblée)."
     },
     {
       "id": "campaign-uk",
@@ -136,10 +130,7 @@
         "https://www.campaignlive.co.uk/"
       ],
       "pilote": "difficile",
-      "note": "HTTP 403 (agent honnête) et robots.txt restrictif : pas de contournement ; couverture indirecte (recherche ciblée).",
-      "flux": [
-        "https://news.google.com/rss/search?q=site:campaignlive.co.uk+when:30d&hl=en-GB&gl=GB&ceid=GB:en"
-      ]
+      "note": "HTTP 403 (agent honnête) et robots.txt restrictif : pas de contournement ; couverture indirecte (recherche ciblée)."
     },
     {
       "id": "thinkbox",
