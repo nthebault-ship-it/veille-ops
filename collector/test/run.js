@@ -20,3 +20,6 @@ t('adresse non publique refusée', async () => { const r = await H.get('http://1
 console.log(n + ' tests passés');
 t('page vitrine « Nos offres » = score nul', () => assert.strictEqual(S.score('Nos offres et solutions - M6 Unlimited', 'Nos offres', {url: 'https://x.fr/nos-offres/'}).score, 0));
 t('page « best case » reste bien classée', () => assert.ok(S.score('Best Case Umsetzung mit Eurowings', 'Eine Sonderwerbeform in der Sendung, das Format wurde integriert.', {url: 'https://x.de/best-case/eurowings'}).score >= 15));
+t('article d\'audiences = score bas', () => assert.ok(S.score('Audiences : le jeu fait 20 % de part de marché', 'Audiences du jeu et de la série sur la chaîne, saison 2, émission en prime time.', {}).score < 10));
+t('annonce « marque partners with chaîne » = bien classée', () => assert.ok(S.score('BT partners with ITV across Coronation Street', 'A landmark brand partnership with bespoke sponsorship in the show.', {}).score >= 35));
+t('page produit éditeur (Werbeprodukte) = classée bas', () => assert.ok(S.score('Werbeprodukte | InStream Advertising', 'Sonderwerbeform in der Sendung', {url: 'https://x.de/werbeprodukte/instream'}).score < 25));
