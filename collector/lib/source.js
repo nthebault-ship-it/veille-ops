@@ -6,6 +6,12 @@ const SKIP = /\.(jpe?g|png|gif|svg|webp|pdf|zip|mp4|css|js)(\?|$)|\/(tag|categor
 async function discover(src, opts = {}) {
   const found = new Map(); const log = []; let readable = 0, blocked = [], statusKinds = new Set();
   const add = (url, text, date, via, summary) => { const c = X.canonical(url); if (!found.has(c)) found.set(c, {url, text: text || '', date: date || '', via, summary: summary || ''}); };
+  // flux d'actualités public (ex. Google Actualités « site:strategies.fr ») pour les sources dont le site est fermé aux robots : titres et résumés seulement
+  for (const f of src.flux || []) {
+    const fr = await http.get(f, {accept: 'application/rss+xml,application/xml,text/xml'});
+    if (fr.ok && /<(rss|feed|rdf)/i.test(fr.body.slice(0, 600))) { const it = X.parseFeed(fr.body); it.forEach(i => add(i.url, i.title, i.date, 'flux actualités', i.summary || i.title)); log.push('flux actualités ' + it.length + ' titres'); }
+    else log.push('flux actualités indisponible');
+  }
   for (const base of src.urls) {
     const r = await http.get(base);
     if (!r.ok) { statusKinds.add(r.kind); blocked.push({url: base, kind: r.kind, reason: r.reason}); continue; }
