@@ -42,6 +42,7 @@ function checkOp(o, chapterKeys, where) {
   if (!Array.isArray(o.results)) err(`${w}: results doit être une liste ([] si aucun chiffre)`);
   if (!Array.isArray(o.insights)) err(`${w}: insights doit être une liste`);
   if (!Array.isArray(o.concepts) || o.concepts.length !== 3) err(`${w}: concepts = exactement 3 pistes`);
+  if (!['brand', 'format'].includes(o.kind)) err(`${w}: kind = "brand" (brand content dans un programme) ou "format" (format publicitaire sur une app de streaming)`);
   if (!['regie', 'inspiration'].includes(o.scope)) err(`${w}: scope = "regie" ou "inspiration"`);
   if (!Array.isArray(o.categories)) err(`${w}: categories doit être une liste`);
   if (o.imageSrc !== undefined && o.imageSrc !== '' && !url(o.imageSrc)) err(`${w}: imageSrc doit être une URL http(s) d'image, ou vide`);
