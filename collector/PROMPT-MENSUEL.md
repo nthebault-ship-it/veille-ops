@@ -75,6 +75,7 @@ RÈGLES ABSOLUES
 - Réponds en français, ton direct. Pas de propos non sourcés.
 
 ## FORME DES FICHES (consigne de Nicolas, 18 décembre 2026)
+- `video` est FACULTATIF : si la page source que tu lis contient déjà la vidéo de l'opération (YouTube ou Vimeo), copie son adresse (`https://www.youtube.com/watch?v=…` ou `https://vimeo.com/…`). Ne lance AUCUNE recherche pour en trouver une : pas de vidéo dans la source, pas de champ `video`.
 - `kind` est OBLIGATOIRE sur chaque fiche : `"brand"` = brand content (marque × programme, règle n°1) ; `"format"` = format publicitaire sur une app de streaming (piste n°2). Le site affiche une étiquette et un filtre selon ce champ.
 La fiche doit se lire vite : peu de texte, chaque rubrique dit une chose différente.
 - « L'OPS » (oneLine) = 2 phrases. « Le programme et ses codes » (mediaRole) = 1 à 2 phrases. Le « concept » ne répète pas ces deux champs ni le déroulé (steps).
